@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to export Apple Health data to CSV for Excel or Google Sheets</title>
+<meta name="description" content="Apple Health exports XML, which spreadsheets struggle with. Export heart rate, sleep, steps, weight and every other kind of data as CSV files from your iPhone.">
+<link rel="canonical" href="https://het.enalmar.uk/export-apple-health-to-csv/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Health Export Tool">
+<meta property="og:url" content="https://het.enalmar.uk/export-apple-health-to-csv/">
+<meta property="og:title" content="How to export Apple Health data to CSV for Excel or Google Sheets">
+<meta property="og:description" content="Apple Health exports XML, which spreadsheets struggle with. Export heart rate, sleep, steps, weight and every other kind of data as CSV files from your iPhone.">
+<meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to export Apple Health data to CSV for Excel or Google Sheets", "description": "Apple Health exports XML, which spreadsheets struggle with. Export heart rate, sleep, steps, weight and every other kind of data as CSV files from your iPhone.", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://het.enalmar.uk/export-apple-health-to-csv/", "image": "https://het.enalmar.uk/assets/og.png", "author": {"@type": "Organization", "name": "Enalmar", "url": "https://enalmar.uk/"}, "about": {"@type": "SoftwareApplication", "name": "Health Export Tool", "url": "https://het.enalmar.uk/"}}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../" style="color:inherit">
+        <img src="../assets/icon-1024.png" alt="" width="36" height="36">
+        <span>HET</span>
+      </a>
+      <nav><a href="../">Home</a><a href="../privacy/">Privacy</a></nav>
+    </div>
+  </div>
+</header>
+
+<section class="prose">
+  <div class="wrap narrow">
+    <p class="eyebrow">Guide</p>
+    <h1 style="font-size:clamp(28px,4.4vw,40px);font-weight:700">How to export Apple Health data to CSV for Excel or Google Sheets</h1>
+    <p class="lead">Apple Health will give you all your data, but as XML. To open it in Excel, Numbers or Google Sheets, you want CSV.</p>
+<h2>The built-in way: XML</h2>
+<ol><li>Open the Health app on your iPhone and tap your picture or initials.</li><li>Tap <strong>Export All Health Data</strong> and choose where to send it.</li></ol>
+<p>This is free, and it is what you want if you are writing your own script. The data comes <a href="https://support.apple.com/guide/iphone/share-your-health-data-iph5ede58c3d/ios" rel="noopener">as XML</a>, which is hard to read in a spreadsheet without converting it.</p>
+<h2>The spreadsheet way: CSV</h2>
+<ol><li>Open <a href="../">Health Export Tool</a> and allow the kinds of data you want.</li><li>Choose <strong>All Recorded Data</strong> when iOS asks how much history to share.</li><li>Press Export, keep the app open, then share the zip to Files or your computer.</li></ol>
+<p>Inside is one folder for each kind of data: heart rate, heart-rate variability, sleep, steps, weight, blood pressure, VO2 max and the rest. Busy kinds such as heart rate are split by month, which keeps each file small enough to open. A readme in every folder explains the columns.</p>
+<h2>Before you analyse it</h2>
+<ul><li><strong>Times are in UTC.</strong> Convert them if you are looking at time of day.</li><li><strong>Units are in the column names.</strong></li><li><strong>Every row says which app and device recorded it.</strong> If your phone and watch both count steps, add up one source at a time.</li><li><strong>Clinical health records are not included.</strong></li></ul>
+<h2>My export only goes back 30 days</h2>
+<p>iOS was told to share only the past 30 days. Change it in Settings › Health › Data Access &amp; Devices › HET, then export again.</p>
+<h2>Get Health Export Tool</h2>
+<p>Your newest 25 workouts and 100 days of health data are free. After that it is £4.99 once, not a subscription. <a href="https://apps.apple.com/app/id6832320729">Download it on the App Store</a>, or <a href="../">see how it works</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Health Export Tool</span>
+      <span class="spacer"></span>
+      <a href="../">Home</a>
+      <a href="../privacy/">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e138a4d67e66457a89bc457fbd894b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
