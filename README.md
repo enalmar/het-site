@@ -32,7 +32,7 @@ python3 -m http.server 8765
    the hero and the price panel link to
    `https://apps.apple.com/gb/app/health-export-tool/id6832320729`, the Smart App
    Banner carries `app-id=6832320729`, and the structured data has `installUrl`.
-3. **The price** is £4.99 (US$4.99), the purchase's base price in the UK as
+3. **The price** is £9.99 (US$9.99), the purchase's base price in the UK as
    set in App Store Connect, matching HIT. The structured data's
    `priceCurrency` is GBP.
 
@@ -114,7 +114,7 @@ was observed in a run. Specifically:
   `dayLimit`. The free part takes the most recent. The ledger is in the
   Keychain (`ExportLedgerStore`), so reinstalling does not reset it, and a
   workout or day already counted is never counted again.
-- **US$4.99, Unlimited exports, not a subscription** is the non-consumable in
+- **US$9.99, Unlimited exports, not a subscription** is the non-consumable in
   `HET.storekit`.
 - **The zip** is written to the app's temporary directory and deleted on the
   next export or the next launch (`HETExportFiles`).
