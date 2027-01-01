@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Come esportare Apple Salute in CSV per Excel o Google Sheets</title>
+<meta name="description" content="Apple Salute esporta in XML, scomodo in un foglio di calcolo. Esporta frequenza cardiaca, sonno, passi, peso e tutto il resto in CSV dal tuo iPhone.">
+<link rel="canonical" href="https://het.enalmar.uk/it/export-apple-health-to-csv/">
+<!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://het.enalmar.uk/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="de" href="https://het.enalmar.uk/de/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="es" href="https://het.enalmar.uk/es/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="fr" href="https://het.enalmar.uk/fr/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="it" href="https://het.enalmar.uk/it/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="ja" href="https://het.enalmar.uk/ja/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="zh-Hans" href="https://het.enalmar.uk/zh-Hans/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="zh-Hant" href="https://het.enalmar.uk/zh-Hant/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="x-default" href="https://het.enalmar.uk/export-apple-health-to-csv/">
+<!-- /i18n:head -->
+<meta property="og:locale" content="it_IT">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Health Export Tool">
+<meta property="og:url" content="https://het.enalmar.uk/it/export-apple-health-to-csv/">
+<meta property="og:title" content="Come esportare Apple Salute in CSV per Excel o Google Sheets">
+<meta property="og:description" content="Apple Salute esporta in XML, scomodo in un foglio di calcolo. Esporta frequenza cardiaca, sonno, passi, peso e tutto il resto in CSV dal tuo iPhone.">
+<meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Come esportare Apple Salute in CSV per Excel o Google Sheets", "description": "Apple Salute esporta in XML, scomodo in un foglio di calcolo. Esporta frequenza cardiaca, sonno, passi, peso e tutto il resto in CSV dal tuo iPhone.", "datePublished": "2026-12-22", "dateModified": "2027-01-01", "mainEntityOfPage": "https://het.enalmar.uk/it/export-apple-health-to-csv/", "image": "https://het.enalmar.uk/assets/og.png", "author": {"@type": "Organization", "name": "Enalmar", "url": "https://enalmar.uk/"}, "about": {"@type": "SoftwareApplication", "name": "Health Export Tool", "url": "https://het.enalmar.uk/"}, "inLanguage": "it"}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../" style="color:inherit">
+        <img src="../../assets/icon-1024.png" alt="" width="36" height="36">
+        <span>HET</span>
+      </a>
+      <nav><a href="../">Home</a><a href="../../privacy/">Privacy</a></nav>
+    </div>
+  </div>
+</header>
+
+<section class="prose">
+  <div class="wrap narrow">
+    <p class="eyebrow">Guida</p>
+    <h1 style="font-size:clamp(28px,4.4vw,40px);font-weight:700">Come esportare Apple Salute in CSV per Excel o Google Sheets</h1>
+    <p class="lead">Apple Salute ti dà tutti i tuoi dati, ma in XML. Per aprirli in Excel, Numbers o Google Sheets ti serve il CSV.</p>
+<h2>Il metodo integrato: XML</h2>
+<ol><li>Apri l'app Salute sull'iPhone e tocca la tua foto o le tue iniziali.</li><li>Tocca <strong>Esporta tutti i dati sanitari</strong> e scegli dove inviarli.</li></ol>
+<p>È gratis, ed è quello che ti serve se scrivi un tuo script. I dati arrivano <a href="https://support.apple.com/guide/iphone/share-your-health-data-iph5ede58c3d/ios" rel="noopener">in XML</a>, difficile da leggere in un foglio di calcolo senza convertirlo.</p>
+<h2>Il metodo per i fogli di calcolo: CSV</h2>
+<ol><li>Apri <a href="../">Health Export Tool</a> e consenti i tipi di dati che vuoi.</li><li>Scegli <strong>Tutti i dati registrati e futuri</strong> quando iOS chiede quanta cronologia condividere.</li><li>Apri <strong>Esporta tutto</strong>, tocca Esporta, tieni aperta l'app, poi salva lo zip in File o sul computer.</li></ol>
+<p>Dentro c'è una cartella per ogni tipo di dato: frequenza cardiaca, variabilità della frequenza cardiaca, sonno, passi, peso, pressione sanguigna, VO2 max e il resto. I tipi con molti dati, come la frequenza cardiaca, sono divisi per mese, così ogni file resta facile da aprire. Un readme in ogni cartella spiega le colonne.</p>
+<h2>Prima di analizzarli</h2>
+<ul><li><strong>Gli orari sono in UTC.</strong> Convertili se ti interessa l'ora del giorno.</li><li><strong>Le unità sono nei nomi delle colonne.</strong></li><li><strong>Ogni riga indica l'app e il dispositivo che l'hanno registrata.</strong> Se telefono e orologio contano entrambi i passi, somma una sola fonte alla volta.</li><li><strong>Le cartelle cliniche non sono incluse.</strong></li></ul>
+<h2>La mia esportazione arriva solo a 30 giorni fa</h2>
+<p>iOS condivide solo gli ultimi 30 giorni. Cambialo in Impostazioni › App › Salute › Accesso dati e dispositivi › HET, poi esporta di nuovo.</p>
+<h2>Scarica Health Export Tool</h2>
+<p>Un'esportazione completa fino a 25 allenamenti e 7 giorni di dati di salute è gratuita. Un solo pagamento di 9,99&nbsp;€ sblocca le esportazioni senza limiti, il file sempre aggiornato e le domande alla tua IA. Non è un abbonamento. <a href="https://apps.apple.com/app/id6832320729">Scaricala dall'App Store</a> o <a href="../">guarda come funziona</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Health Export Tool</span>
+      <span class="spacer"></span>
+      <a href="../">Home</a>
+      <a href="../ask-ai-about-apple-health/">Chiedere a un'IA di Apple Salute</a>
+      <a href="../apple-health-to-json/">Apple Salute in JSON</a>
+      <a href="../export-apple-health-to-csv/">Apple Salute in CSV</a>
+      <a href="../apple-health-to-garmin-strava/">Apple Salute su Garmin o Strava</a>
+      <a href="../back-up-apple-health/">Backup di Apple Salute</a>
+      <a href="../../privacy/">Privacy</a>
+      <a href="../../support/">Assistenza</a>
+      <a href="https://hit.enalmar.uk/it/">Health Import Tool</a>
+    </div>
+    <!-- i18n:langs --><div class="row langs"><a href="../../export-apple-health-to-csv/" lang="en" hreflang="en">English</a><a href="../../de/export-apple-health-to-csv/" lang="de" hreflang="de">Deutsch</a><a href="../../es/export-apple-health-to-csv/" lang="es" hreflang="es">Español</a><a href="../../fr/export-apple-health-to-csv/" lang="fr" hreflang="fr">Français</a><span lang="it" aria-current="true">Italiano</span><a href="../../ja/export-apple-health-to-csv/" lang="ja" hreflang="ja">日本語</a><a href="../../zh-Hans/export-apple-health-to-csv/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../../zh-Hant/export-apple-health-to-csv/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></div><!-- /i18n:langs -->
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e138a4d67e66457a89bc457fbd894b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

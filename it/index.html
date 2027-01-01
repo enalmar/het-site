@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esportare Apple Salute in CSV, JSON, FIT o IA | HET</title>
+<meta name="description" content="Esporta tutto Apple Salute in file CSV e FIT, tieni aggiornato un file JSON in iCloud Drive o chiedi alla tua IA. Senza account e senza server.">
+<link rel="canonical" href="https://het.enalmar.uk/it/">
+<!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://het.enalmar.uk/">
+<link rel="alternate" hreflang="de" href="https://het.enalmar.uk/de/">
+<link rel="alternate" hreflang="es" href="https://het.enalmar.uk/es/">
+<link rel="alternate" hreflang="fr" href="https://het.enalmar.uk/fr/">
+<link rel="alternate" hreflang="it" href="https://het.enalmar.uk/it/">
+<link rel="alternate" hreflang="ja" href="https://het.enalmar.uk/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://het.enalmar.uk/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://het.enalmar.uk/zh-Hant/">
+<link rel="alternate" hreflang="x-default" href="https://het.enalmar.uk/">
+<!-- /i18n:head -->
+<meta property="og:locale" content="it_IT">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://het.enalmar.uk/it/">
+<meta property="og:title" content="Health Export Tool: i tuoi dati di Apple Salute, dove ti servono">
+<meta property="og:description" content="Esporta tutto Apple Salute in file CSV e FIT, tieni aggiornato un file JSON in iCloud Drive o chiedi alla tua IA. Senza account e senza server.">
+<meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<meta name="apple-itunes-app" content="app-id=6832320729">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Health Export Tool", "applicationCategory": "HealthApplication", "operatingSystem": "iOS 18.0 or later", "softwareVersion": "2.0", "featureList": ["Esportare tutti i dati di Apple Salute in CSV", "Esportare gli allenamenti in file FIT", "Tenere aggiornato un file JSON in iCloud Drive o in un'altra cartella", "Chiedere a un'app di IA dei tuoi dati di salute", "Fare un backup di Apple Salute o passare a un nuovo account Apple"], "description": "Porta i dati fuori da Apple Salute in tre modi: un'esportazione completa in uno zip di file FIT e CSV, un file JSON con gli ultimi giorni tenuto aggiornato in una cartella a tua scelta, e un file con la tua domanda e i tuoi dati di salute per l'app di IA che usi. Non scrive mai in Salute.", "url": "https://het.enalmar.uk/it/", "installUrl": "https://apps.apple.com/app/id6832320729", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "description": "Download gratuito. Un'esportazione di 25 allenamenti e 7 giorni di dati di salute è gratuita. Un unico acquisto in-app da 9,99 € sblocca le esportazioni senza limiti, il file sempre aggiornato e le domande alla tua IA."}, "image": "https://het.enalmar.uk/assets/og.png", "publisher": {"@type": "Organization", "name": "Enalmar", "url": "https://enalmar.uk/"}, "inLanguage": "it"}</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="./">
+        <img src="../assets/icon-1024.png" alt="" width="32" height="32">
+        <span>HET</span>
+      </a>
+      <nav>
+        <a href="#ways">Tre modi</a>
+        <a href="#zip">Cosa c'è nello zip</a>
+        <a href="#price">Prezzo</a>
+        <a href="https://hit.enalmar.uk/it/">Importare in Salute</a>
+        <a href="../privacy/">Privacy</a>
+      </nav>
+      <a class="store-mini" href="https://apps.apple.com/app/id6832320729">
+        <img src="../assets/brands/app-store-badge.svg" alt="Scarica dall'App Store" width="120" height="40"></a>
+    </div>
+  </div>
+</header>
+
+<!-- ─────────────────────────────  Hero  ───────────────────────────────── -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy fade">
+        <h1>I tuoi dati di salute, dove ti servono.</h1>
+        <p class="lede">Esporta tutto in un unico zip, tieni aggiornato un file con i tuoi ultimi giorni o chiedi alla tua IA dei tuoi dati di salute. HET crea i file sul tuo iPhone, e vanno solo dove li mandi tu.</p>
+        <div class="cta-row">
+          <a class="store" href="https://apps.apple.com/app/id6832320729">
+            <img src="../assets/brands/app-store-badge.svg" alt="Scarica dall'App Store" width="162" height="54"></a>
+          <p class="price-line">Gratis: uno zip con 25 allenamenti e 7 giorni.<br>Tutto il resto a 9,99&nbsp;€, una volta sola.</p>
+        </div>
+      </div>
+
+      <div class="hero-devices fade" data-delay="1">
+        <figure class="device back">
+          <div class="screen"><img decoding="async" src="../screenshots/it/files.webp" width="1020" height="2216"
+               alt="L'app File con un'esportazione di HET decompressa: la cartella Health Data, il README e la cartella Workouts."></div>
+        </figure>
+        <figure class="device front">
+          <div class="screen"><img decoding="async" fetchpriority="high" src="../screenshots/it/home-dark.webp" width="1020" height="2216"
+               alt="La prima schermata di Health Export Tool in modalità scura, con tre scelte: Esporta tutto, Tieni aggiornato un file e Chiedi alla tua IA dei tuoi dati di salute."></div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sources fade" data-delay="2">
+      <p>Allenamenti in file FIT, da importare in</p>
+      <ul class="logo-row" role="list">
+        <li><svg class="logo garmin" viewBox="0 0 24 6.508" role="img" aria-label="Garmin Connect"><use href="../assets/brands/logos.svg#garmin"/></svg></li>
+        <li><svg class="logo strava" viewBox="0 0 17.074 24" role="img" aria-label="Strava"><use href="../assets/brands/logos.svg#strava"/></svg></li>
+        <li class="word">Intervals.icu</li>
+        <li class="word">TrainingPeaks</li>
+        <li class="files">e in qualsiasi altra app che legga i FIT</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────  Three ways  ─────────────────────────── -->
+<section id="ways">
+  <div class="wrap">
+    <h2 class="reveal">Tre modi di usare i tuoi dati di salute.</h2>
+    <div class="uses three">
+      <article class="use reveal">
+        <h3>Esporta tutto</h3>
+        <p>Tutto Apple Salute in un unico zip. Gli allenamenti sono file FIT per Garmin, Strava e altri. Il resto sono fogli di calcolo. Tienilo come backup o usalo per passare a un nuovo account.</p>
+        <p class="more"><a href="back-up-apple-health/">Backup o trasferimento di Apple Salute&nbsp;&rsaquo;</a></p>
+      </article>
+      <article class="use reveal" data-delay="1">
+        <h3>Tieni aggiornato un file</h3>
+        <p>Un file JSON con il tuo ultimo giorno, o gli ultimi 7 o 30, in iCloud Drive o in una cartella a tua scelta. La tua IA o i tuoi script lo trovano sempre nello stesso posto.</p>
+        <p class="more"><a href="apple-health-to-json/">Apple Salute in JSON&nbsp;&rsaquo;</a></p>
+      </article>
+      <article class="use reveal" data-delay="2">
+        <h3>Chiedi alla tua IA</h3>
+        <p>Scegli una domanda o scrivi la tua. HET la mette in un file con sonno, frequenza cardiaca, passi e allenamenti, pronto da inviare all'app di IA che usi.</p>
+        <p class="more"><a href="ask-ai-about-apple-health/">Chiedere a un'IA dei tuoi dati di salute&nbsp;&rsaquo;</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  The zip  ───────────────────────────────
+     The names in the tree are the app's own: the folder names come from its
+     catalogue of Health data, the file names from its namer. Dates are
+     examples. -->
+<section id="zip" class="zip-section">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-lead">
+        <h2 class="reveal">Uno zip. Tre cose dentro.</h2>
+        <p class="intro reveal" data-delay="1">Decomprimilo su un Mac, un PC o nell'app File ed è una cartella come le altre. Niente di ciò che contiene ha bisogno di HET per aprirsi.</p>
+        <dl class="cases reveal" data-delay="2">
+          <div>
+            <dt><code>README.txt</code></dt>
+            <dd>Cosa c'è in questa esportazione e dove portare gli allenamenti.</dd>
+          </div>
+          <div>
+            <dt><code>Workouts/</code></dt>
+            <dd>Un file FIT per ogni allenamento, con percorso e frequenza cardiaca. FIT è il formato che importano Garmin Connect, Strava, Intervals.icu e TrainingPeaks.</dd>
+          </div>
+          <div>
+            <dt><code>Health Data/</code></dt>
+            <dd>Una cartella per ogni tipo di dato, in semplici file CSV che si aprono in qualsiasi foglio di calcolo. I tipi con molti dati, come la frequenza cardiaca, sono divisi per mese. Un <code>readme.txt</code> in ogni cartella spiega ogni colonna, e <code>manifest.json</code> elenca tutto.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="zipview reveal" data-delay="1" role="group"
+           aria-label="La struttura di un'esportazione: README.txt, una cartella Workouts con i file FIT e una cartella Health Data con una cartella per tipo di dato.">
+        <div class="zip-head"><span class="zip" aria-hidden="true"></span>HET Export 2026-11-08.zip</div>
+        <ul class="tree" role="list">
+          <li class="file"><span class="name">README.txt</span></li>
+          <li class="dir lit"><span class="name">Workouts</span>
+            <ul role="list">
+              <li class="file fit"><span class="name">2026-10-09_0712_running.fit</span></li>
+              <li class="file fit"><span class="name">2026-10-11_0830_cycling.fit</span></li>
+              <li class="file fit"><span class="name">2026-10-12_1815_swimming.fit</span></li>
+              <li class="more">uno per allenamento</li>
+            </ul>
+          </li>
+          <li class="dir lit"><span class="name">Health Data</span>
+            <ul role="list">
+              <li class="file json"><span class="name">manifest.json</span></li>
+              <li class="dir"><span class="name">Heart Rate</span>
+                <ul role="list">
+                  <li class="file csv"><span class="name">heart_rate_2026-09.csv</span></li>
+                  <li class="file csv"><span class="name">heart_rate_2026-10.csv</span></li>
+                  <li class="file"><span class="name">readme.txt</span></li>
+                </ul>
+              </li>
+            </ul>
+            <ul class="kinds" role="list">
+              <li class="dir"><span class="name">Heart Rate Variability</span></li>
+              <li class="dir"><span class="name">Resting Heart Rate</span></li>
+              <li class="dir"><span class="name">Sleep</span></li>
+              <li class="dir"><span class="name">Steps</span></li>
+              <li class="dir"><span class="name">Weight</span></li>
+              <li class="dir"><span class="name">Blood Pressure</span></li>
+              <li class="dir"><span class="name">VO2 Max</span></li>
+              <li class="dir"><span class="name">Respiratory Rate</span></li>
+              <li class="dir"><span class="name">Oxygen Saturation</span></li>
+              <li class="dir"><span class="name">Hydration Log</span></li>
+              <li class="dir"><span class="name">Workout Routes</span></li>
+              <li class="dir"><span class="name">Workouts Summary</span></li>
+              <li class="more wide">e una cartella per ogni altro tipo di dato che hai</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  The flow  ─────────────────────────────
+     A real sequence, so it is numbered. The track behind the numbers fills
+     once, left to right, when the row is reached: the page's one moment. -->
+<section id="how" class="flow-section">
+  <div class="wrap wide">
+    <h2 class="reveal">L'esportazione completa, in quattro passaggi.</h2>
+    <p class="intro reveal" data-delay="1">L'unica scelta importante arriva subito: quando iOS chiede quanta cronologia condividere, scegli tutti i dati registrati.</p>
+
+    <ol class="flow reveal" role="list">
+      <li class="stage">
+        <div class="visual">
+          <figure class="device sm">
+            <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/it/export.webp" width="1020" height="2216"
+                 alt="La pagina Esporta tutto, con il numero di allenamenti, giorni e tipi di dati, e il pulsante Esporta."></div>
+          </figure>
+        </div>
+        <div class="stage-text">
+          <span class="n">1</span>
+          <h3>Lascia che HET legga Salute</h3>
+          <p>Consenti l'accesso e scegli tutti i dati registrati quando iOS lo chiede. HET conta cosa c'è in Salute e te lo mostra prima di esportare qualsiasi cosa.</p>
+        </div>
+      </li>
+
+      <li class="stage">
+        <div class="visual">
+          <figure class="device sm">
+            <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/it/share.webp" width="1020" height="2216"
+                 alt="Il menu di condivisione di iOS con lo zip di HET pronto e, tra le opzioni, Salva su File."></div>
+          </figure>
+        </div>
+        <div class="stage-text">
+          <span class="n">2</span>
+          <h3>Esporta, poi condividi lo zip</h3>
+          <p>Tocca Esporta e tieni aperto HET mentre lavora. Alla fine salva lo zip in File, mandalo al Mac con AirDrop o mettilo dove tieni le tue cose.</p>
+        </div>
+      </li>
+
+      <li class="stage">
+        <div class="visual">
+          <figure class="device sm">
+            <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/it/files.webp" width="1020" height="2216"
+                 alt="L'app File con l'esportazione decompressa: la cartella Health Data, il README e la cartella Workouts."></div>
+          </figure>
+        </div>
+        <div class="stage-text">
+          <span class="n">3</span>
+          <h3>Decomprimilo</h3>
+          <p>Un README, una cartella di allenamenti e una con tutto il resto. Apri quello che vuoi in File, Numbers o Excel.</p>
+        </div>
+      </li>
+
+      <li class="stage">
+        <div class="visual">
+          <div class="browser" role="img" aria-label="Un browser su un computer con una pagina di caricamento: tre file FIT dalla cartella Workouts, diretti a Garmin Connect, Strava, Intervals.icu o TrainingPeaks.">
+            <div class="browser-bar"><i></i><i></i><i></i><span>Carica attività</span></div>
+            <div class="browser-body">
+              <div class="drop">
+                <div class="drop-title">Da Workouts/</div>
+                <div class="src"><span class="file-tile">FIT</span><span>2026-10-09_0712_running.fit</span></div>
+                <div class="src"><span class="file-tile">FIT</span><span>2026-10-11_0830_cycling.fit</span></div>
+                <div class="src"><span class="file-tile">FIT</span><span>2026-10-12_1815_swimming.fit</span></div>
+              </div>
+              <div class="dest"><span>Garmin Connect</span><span>Strava</span><span>Intervals.icu</span><span>TrainingPeaks</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-text">
+          <span class="n">4</span>
+          <h3>Carica gli allenamenti, o conserva tutto</h3>
+          <p>Carica i file di <strong>Workouts</strong> sulla piattaforma a cui passi. Oppure metti l'intero zip in un posto sicuro, come copia completa della tua cronologia di salute.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  A closer look  ──────────────────────── -->
+<section class="closer">
+  <div class="wrap">
+    <h2 class="reveal">Cosa succede dentro HET.</h2>
+
+    <!-- On a wide screen with scripting on, one phone stays put while the
+         words scroll past it, and its screen follows the words. Without the
+         script, or on a phone, each step keeps its own framed capture. -->
+    <div class="story">
+    <div class="story-steps">
+
+    <div class="band reveal">
+      <figure class="device">
+        <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/it/home.webp" width="1020" height="2216"
+             alt="La prima schermata di Health Export Tool con tre schede: Esporta tutto, Tieni aggiornato un file e Chiedi alla tua IA dei tuoi dati di salute."></div>
+      </figure>
+      <div class="band-text">
+        <h3>Si parte da quello che vuoi fare</h3>
+        <p>Tre scelte, un tocco ciascuna. Il passaggio a un nuovo telefono o account ha una pagina tutta sua, con i passaggi.</p>
+      </div>
+    </div>
+
+    <div class="band flip reveal">
+      <figure class="device">
+        <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/it/ask.webp" width="1020" height="2216"
+             alt="La pagina Chiedi alla tua IA: una domanda sul sonno, la scelta tra 1, 7 o 30 giorni e i pulsanti per inviare il file o copiarlo."></div>
+      </figure>
+      <div class="band-text">
+        <h3>La tua domanda e i tuoi numeri, insieme</h3>
+        <p>Scegli quanti giorni includere, leggi il file se vuoi, poi invialo. Non contiene mai il tuo nome, la data di nascita, i nomi dei dispositivi o i luoghi. Ciclo, salute sessuale e mentale, farmaci e alcol restano fuori se non li attivi.</p>
+      </div>
+    </div>
+
+    <div class="band reveal">
+      <figure class="device">
+        <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/it/sync.webp" width="1020" height="2216"
+             alt="La pagina Tieni aggiornato un file: ora dell'ultimo aggiornamento, un pulsante Aggiorna ora e la scelta tra 1, 7 o 30 giorni."></div>
+      </figure>
+      <div class="band-text">
+        <h3>Un file che si aggiorna da solo</h3>
+        <p>HET sostituisce il file quando apri l'app, e in background quando iOS lo permette. I giorni più vecchi escono man mano che ne arrivano di nuovi.</p>
+      </div>
+    </div>
+
+    <div class="band flip reveal">
+      <figure class="device">
+        <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/it/done.webp" width="1020" height="2216"
+             alt="Un'esportazione completata: 573 allenamenti, 20 tipi di dati e uno zip da 13,9 MB, con le indicazioni per caricarli su Garmin Connect, Intervals.icu, Strava e TrainingPeaks."></div>
+      </figure>
+      <div class="band-text">
+        <h3>Lo zip, e dove portarlo</h3>
+        <p>Salvalo in File, mandalo con AirDrop o invialo dove vuoi. HET ti dice dove ogni piattaforma di allenamento permette di caricare i file.</p>
+      </div>
+    </div>
+    </div>
+    <div class="story-stage" aria-hidden="true">
+      <figure class="device">
+        <div class="screen"><img alt="" width="1020" height="2216"><img alt="" width="1020" height="2216"></div>
+      </figure>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  Two uses  ───────────────────────────── -->
+<section id="uses">
+  <div class="wrap">
+    <h2 class="reveal">Due motivi per portare tutto con te.</h2>
+    <p class="intro reveal" data-delay="1">Una sola esportazione vale per entrambi. Gli allenamenti sono pronti da caricare, e del resto non si perde nulla.</p>
+
+    <div class="uses">
+      <article class="use reveal">
+        <p class="kicker">Cambiare piattaforma</p>
+        <h3>Porta i tuoi allenamenti in un'altra app</h3>
+        <p>Ogni allenamento presente in Salute, qualunque orologio o app l'abbia registrato, in un file FIT con percorso e frequenza cardiaca. Carica la cartella <code>Workouts</code> e la tua cronologia arriva sulla nuova piattaforma.</p>
+        <div class="tiles" aria-label="Piattaforme che importano file FIT">
+          <span><svg viewBox="0 0 24 6.508" aria-hidden="true"><use href="../assets/brands/logos.svg#garmin"/></svg> Connect</span>
+          <span class="strava"><svg viewBox="0 0 17.074 24" aria-hidden="true"><use href="../assets/brands/logos.svg#strava"/></svg> Strava</span>
+          <span>Intervals.icu</span>
+          <span>TrainingPeaks</span>
+        </div>
+        <p class="more"><a href="../support/#upload">Come caricarli&nbsp;&rsaquo;</a></p>
+      </article>
+
+      <article class="use reveal" data-delay="1">
+        <p class="kicker">Backup e trasferimento</p>
+        <h3>Fai un backup di Apple Salute, o passa a un nuovo account</h3>
+        <p>Ogni riga conserva l'identificativo di Salute, l'app e il dispositivo che l'hanno registrata e tutto ciò che Salute ha salvato con essa. Gli orari sono in UTC e ogni colonna indica l'unità. L'esportazione conserva tutto il necessario per ripristinarla.</p>
+        <ul class="plain" role="list">
+          <li>Ogni tipo di dato presente in Salute, non solo gli allenamenti.</li>
+          <li>File semplici che puoi aprire senza HET, oggi o tra molti anni.</li>
+        </ul>
+        <p class="more"><a href="back-up-apple-health/">Come fare il backup o il trasferimento&nbsp;&rsaquo;</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  Honest limits  ──────────────────────── -->
+<section class="limits-section">
+  <div class="wrap">
+    <h2 class="reveal">Cosa non fa, e perché.</h2>
+    <p class="intro reveal" data-delay="1">Alcune sono regole di Apple, altre sono scelte nostre. Meglio saperlo prima di iniziare.</p>
+    <ul class="limits reveal" data-delay="2" role="list">
+      <li><h3>Scrivere in Salute</h3>
+        <p>HET legge soltanto. Non chiede mai di scrivere, quindi non può modificare, aggiungere o eliminare nulla nei tuoi dati di salute.</p></li>
+      <li><h3>Leggere le cartelle cliniche</h3>
+        <p>I dati di ospedali e cliniche restano fuori. HET non chiede mai l'accesso alle cartelle cliniche.</p></li>
+      <li><h3>Esportare ciò che non hai condiviso</h3>
+        <p>iOS chiede quanta cronologia condividere. Se scegli <strong>gli ultimi 30 giorni</strong>, si possono esportare solo quei 30 giorni. Scegli <strong>Tutti i dati registrati e futuri</strong>.</p></li>
+      <li><h3>Leggere le prescrizioni senza chiedere ogni volta</h3>
+        <p>Apple condivide le prescrizioni per occhiali e i farmaci uno alla volta, con il suo selettore. HET legge solo quelli che scegli lì.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  Privacy + price  ────────────────────── -->
+<section class="pair">
+  <div class="wrap">
+    <div class="pair-grid">
+      <div class="panel reveal">
+        <h2>I tuoi file vanno solo dove decidi tu.</h2>
+        <p class="intro">Non ci sono account né server. HET legge Salute, crea i file sul tuo iPhone e tu decidi dove vanno. Non è collegato a nessun servizio di IA. Quando un file è in un'app di IA o in un servizio di archiviazione, vale l'informativa sulla privacy di quell'azienda.</p>
+        <dl class="facts">
+          <div><dt>0</dt><dd>account da creare</dd></div>
+          <div><dt>0</dt><dd>strumenti di analisi o tracciamento</dd></div>
+          <div><dt>0</dt><dd>modifiche ai tuoi dati di salute</dd></div>
+        </dl>
+        <p class="more"><a href="../privacy/">Leggi l'informativa sulla privacy&nbsp;&rsaquo;</a></p>
+      </div>
+
+      <div class="panel price reveal" data-delay="1" id="price">
+        <h2>Provala gratis. Poi paghi una volta.</h2>
+        <p class="intro">Gratis: un'esportazione completa fino a <strong>25 allenamenti</strong> e <strong>7 giorni</strong> di dati di salute, così controlli prima il risultato. Un solo pagamento di 9,99&nbsp;€, o il prezzo indicato dall'App Store nella tua valuta, sblocca le esportazioni senza limiti, il file sempre aggiornato e le domande alla tua IA.</p>
+        <ul class="plain" role="list">
+          <li>Se hai acquistato lo sblocco prima della versione 2.0, tutte le novità sono incluse.</li>
+          <li>La parte gratuita non si azzera mai. È salvata nel portachiavi del tuo iPhone, quindi eliminare e reinstallare HET non cambia nulla.</li>
+          <li>Esportare di nuovo qualcosa che hai già esportato non conta mai due volte.</li>
+          <li>Un solo pagamento, sul tuo account Apple. Non si rinnova e non c'è nulla da disdire.</li>
+        </ul>
+        <a class="store" href="https://apps.apple.com/app/id6832320729">
+          <img src="../assets/brands/app-store-badge.svg" alt="Scarica dall'App Store" width="150" height="50"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  The sister app  ─────────────────────── -->
+<section class="sister">
+  <div class="wrap">
+    <div class="panel sister-panel reveal">
+      <img src="../assets/hit-icon.png" alt="" width="88" height="88">
+      <div>
+        <h2>Vuoi portare dati dentro Apple Salute?</h2>
+        <p class="intro">Health Import Tool è l'altra nostra app. Porta la tua cronologia da Garmin, Google Fit, Fitbit e Strava, e ripristina anche uno zip di HET.</p>
+        <p class="sister-links"><a href="https://hit.enalmar.uk/it/">Vedi Health Import Tool&nbsp;&rsaquo;</a> <a href="https://apps.apple.com/app/id6809584040">Scarica dall'App Store</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  FAQ  ────────────────────────────────── -->
+<section>
+  <div class="wrap narrow">
+    <h2 class="reveal faq-title">Prima di iniziare</h2>
+
+    <details class="faq reveal"><summary>HET cambia qualcosa in Salute?</summary>
+      <p>No. Legge soltanto. Non chiede mai di scrivere, quindi non può modificare, aggiungere o eliminare nulla in Salute.</p></details>
+
+    <details class="faq reveal"><summary>Con quali app di IA funziona?</summary>
+      <p>Con qualsiasi app che accetti un file o un messaggio lungo. HET apre il menu di condivisione di iOS e tu scegli l'app. Se non c'è, salva il file e allegalo, oppure usa <strong>Copia</strong> e incolla. I passaggi sono nella <a href="ask-ai-about-apple-health/">guida sull'IA</a>.</p></details>
+
+    <details class="faq reveal"><summary>HET invia i miei dati di salute a un'IA?</summary>
+      <p>Non da solo. HET non contiene IA e non ha un server. Crea il file, e tu lo invii all'app che scegli. Un'IA non è un medico: per qualsiasi cosa ti preoccupi, chiedi a un medico.</p></details>
+
+    <details class="faq reveal"><summary>Ogni quanto si aggiorna il file nella mia cartella?</summary>
+      <p>Ogni volta che apri HET, e in background quando iOS lo permette. Il momento lo decide iOS, e Salute non si può leggere con l'iPhone bloccato.</p></details>
+
+    <details class="faq reveal"><summary>Perché la mia esportazione arriva solo a 30 giorni fa?</summary>
+      <p>Quando HET ha chiesto per la prima volta di leggere Salute, iOS ha proposto <strong>gli ultimi 30 giorni</strong> o <strong>tutti i dati registrati</strong>, e sono stati scelti i 30 giorni. Cambialo in <strong>Impostazioni &rsaquo; App &rsaquo; Salute &rsaquo; Accesso dati e dispositivi &rsaquo; HET</strong>, poi esporta di nuovo. I dettagli sono nella <a href="../support/">pagina di assistenza</a> (in inglese).</p></details>
+
+    <details class="faq reveal"><summary>Cosa c'è esattamente nell'esportazione?</summary>
+      <p>Tutto ciò che Apple Salute lascia leggere a un'app: tutti i 206 tipi di dati di iOS 27, tranne le cartelle cliniche. Gli allenamenti vanno in <code>Workouts</code> come file FIT, con percorso e frequenza cardiaca. Tutto il resto va in <code>Health Data</code>, una cartella per tipo, in file CSV con un readme che spiega ogni colonna.</p></details>
+
+    <details class="faq reveal"><summary>Dove posso caricare gli allenamenti?</summary>
+      <p>Ovunque si importino file FIT, per esempio Garmin Connect, Strava, Intervals.icu e TrainingPeaks. Ognuno ha la sua pagina di caricamento: la <a href="../support/#upload">pagina di assistenza</a> (in inglese) dice dove trovarla.</p></details>
+
+    <details class="faq reveal"><summary>È un backup che posso ripristinare?</summary>
+      <p>Sì. Apri lo zip in <a href="https://hit.enalmar.uk/it/">Health Import Tool</a>, con lo stesso account Apple o con uno nuovo, e allenamenti e dati di salute tornano in Apple Salute. Ogni riga porta l'identificativo di Salute, quindi il ripristino nell'account di partenza non crea duplicati. I file restano leggibili anche senza le due app.</p></details>
+
+    <details class="faq reveal"><summary>Dove va lo zip?</summary>
+      <p>Solo dove lo mandi tu. HET lo scrive nel proprio spazio temporaneo sul telefono e poi lo passa al menu di condivisione. HET elimina la sua copia alla prossima esportazione o apertura, e iOS può cancellarla prima.</p></details>
+
+    <details class="faq reveal"><summary>Posso aprire i dati di salute senza HET?</summary>
+      <p>Sì. Sono semplici file CSV, che si aprono in Numbers, Excel e Google Sheets. Tutti gli orari sono in UTC e l'intestazione di ogni colonna indica l'unità.</p></details>
+
+    <details class="faq reveal"><summary>Posso avere un rimborso?</summary>
+      <p>Gli acquisti passano da Apple, e quindi anche i rimborsi. La richiesta si fa su <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>. La parte gratuita serve proprio a vedere prima l'esportazione dei tuoi dati.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Health Export Tool</span>
+      <span class="spacer"></span>
+      <a href="../privacy/">Privacy</a>
+      <a href="../support/">Assistenza</a>
+      <a href="ask-ai-about-apple-health/">Chiedere a un'IA di Apple Salute</a>
+      <a href="apple-health-to-json/">Apple Salute in JSON</a>
+      <a href="export-apple-health-to-csv/">Apple Salute in CSV</a>
+      <a href="apple-health-to-garmin-strava/">Apple Salute su Garmin o Strava</a>
+      <a href="back-up-apple-health/">Backup di Apple Salute</a>
+      <a href="https://enalmar.uk/">Altre app di en·al·mar</a>
+      <a href="#zip">Cosa c'è nello zip</a>
+      <a href="https://hit.enalmar.uk/it/">Health Import Tool</a>
+    </div>
+    <!-- i18n:langs --><div class="row langs"><a href="../" lang="en" hreflang="en">English</a><a href="../de/" lang="de" hreflang="de">Deutsch</a><a href="../es/" lang="es" hreflang="es">Español</a><a href="../fr/" lang="fr" hreflang="fr">Français</a><span lang="it" aria-current="true">Italiano</span><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../zh-Hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></div><!-- /i18n:langs -->
+    <p class="legal">Apple, Apple Salute, Apple Watch, iPhone e App Store sono marchi di Apple Inc. Garmin, Garmin Connect, Strava, Intervals.icu e TrainingPeaks sono marchi dei rispettivi proprietari. Questa app non è affiliata a nessuno di loro né approvata da loro.</p>
+  </div>
+</footer>
+
+<script>
+// Sections lift into place as they are reached. Everything here is decoration:
+// the page is complete and readable with scripting off, and the observer is
+// skipped entirely for anyone who has asked for reduced motion.
+(function () {
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (calm.matches || !('IntersectionObserver' in window)) return;
+
+  // Opt into hiding only now that we know the observer exists and will run.
+  // The page must read correctly with this script never executing at all.
+  document.documentElement.classList.add('js-reveal');
+
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      seen.unobserve(entry.target);   // once each; this is not a loop
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(function (el) { seen.observe(el); });
+
+  // Dead-man's switch, so a section can never be left invisible: if anything
+  // well inside the viewport is still hidden, the observer is not working.
+  var ticks = 0;
+  var audit = setInterval(function () {
+    var stuck = Array.prototype.some.call(
+      document.querySelectorAll('.reveal:not(.in)'),
+      function (el) {
+        var box = el.getBoundingClientRect();
+        return box.bottom > 0 && box.top < window.innerHeight * 0.5;
+      });
+    if (stuck) {
+      document.documentElement.classList.remove('js-reveal');
+      clearInterval(audit);
+    }
+    if (++ticks > 15) { clearInterval(audit); }
+  }, 900);
+})();
+
+// The pinned phone in "What happens inside HET". Each step already carries its
+// own capture; this only borrows the active one's src, so nothing is lost if
+// it never runs. The step nearest the middle of the screen is the active one.
+// A new capture fades in on top of the old, which stays fully opaque beneath
+// it until the fade is over, so a swap never dips to black.
+(function () {
+  var story = document.querySelector('.story');
+  var wide = window.matchMedia('(min-width: 900px)');
+  if (!story) return;
+  var layers = story.querySelectorAll('.story-stage img');
+  var steps = Array.prototype.slice.call(story.querySelectorAll('.story-steps .band'));
+  var front = 0, current = null, queued = false, settle;
+
+  function show(step) {
+    if (step === current) return;
+    current = step;
+    steps.forEach(function (s) { s.classList.toggle('active', s === step); });
+    var idx = 1 - front, next = layers[idx], prev = layers[front];
+    // Only the latest request may swap, and only once: a cached image can
+    // report complete and still fire its load event afterwards.
+    function reveal() {
+      next.onload = null;
+      if (current !== step) return;
+      clearTimeout(settle);
+      prev.classList.remove('top'); next.classList.add('top', 'on'); front = idx;
+      settle = setTimeout(function () { prev.classList.remove('on'); }, 260);
+    }
+    next.classList.remove('on', 'top');
+    next.onload = reveal;
+    next.src = step.querySelector('.screen img').getAttribute('src');
+    if (next.complete && next.naturalWidth) reveal();
+  }
+
+  function pick() {
+    queued = false;
+    var mid = window.innerHeight / 2, best = steps[0], gap = Infinity;
+    steps.forEach(function (s) {
+      var r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < gap) { gap = d; best = s; }
+    });
+    show(best);
+  }
+  function onScroll() { if (!queued) { queued = true; requestAnimationFrame(pick); } }
+
+  function mode() {
+    var on = wide.matches;
+    story.classList.toggle('story-on', on);
+    window[on ? 'addEventListener' : 'removeEventListener']('scroll', onScroll, { passive: true });
+    if (on) pick();
+  }
+  wide.addEventListener('change', mode);
+  mode();
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e138a4d67e66457a89bc457fbd894b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

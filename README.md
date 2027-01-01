@@ -143,7 +143,8 @@ window; look at it once in Safari before relying on the effect.
 
 ## Languages
 
-English is the source. `ja`, `zh-Hans` and `zh-Hant` are built from it, so never edit
+English is the source. `de`, `es`, `fr`, `it`, `ja`, `zh-Hans` and `zh-Hant`
+are built from it, so never edit
 those folders by hand. After changing an English page:
 
 ```bash

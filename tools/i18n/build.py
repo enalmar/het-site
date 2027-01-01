@@ -7,7 +7,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITES={'hit':dict(dir=ROOT,host='https://hit.enalmar.uk/',app='6809584040',langs=['de','es','fr','it','ja','zh-Hans','zh-Hant'],
   pages=['','garmin-to-apple-health/','google-fit-to-apple-health/','fitbit-to-apple-health/','strava-to-apple-health/','import-fit-gpx-tcx-to-apple-health/'],
   other=['apps-to-import-into-apple-health/','support/','privacy/']),
- 'het':dict(dir=ROOT,host='https://het.enalmar.uk/',app='6832320729',langs=['ja','zh-Hans','zh-Hant'],
+ 'het':dict(dir=ROOT,host='https://het.enalmar.uk/',app='6832320729',langs=['de','es','fr','it','ja','zh-Hans','zh-Hant'],
   pages=['','ask-ai-about-apple-health/','apple-health-to-json/','back-up-apple-health/','export-apple-health-to-csv/','apple-health-to-garmin-strava/'],
   other=['support/','privacy/'])}
 NAMES={'en':'English','de':'Deutsch','es':'Español','fr':'Français','it':'Italiano','ja':'日本語','zh-Hans':'简体中文','zh-Hant':'繁體中文'}
@@ -148,6 +148,7 @@ def main():
             for a in ['assets/','screenshots/']: o=re.sub(r'((?:href|src)=")'+re.escape(up)+a,lambda m:m[1]+'../'+up+a,o)
             for a in c['other']: o=re.sub(r'(href=")'+re.escape(up+a),lambda m:m[1]+'../'+up+a,o)
             o=o.replace('screenshots/en/',f'screenshots/{l}/')
+            if os.path.exists(D+f'screenshots/{l}/files.webp'): o=o.replace('screenshots/files-zip.jpg',f'screenshots/{l}/files.webp')
             o=re.sub(r'href="https://(hit|het)\.enalmar\.uk/?([a-z0-9-]*/)?"',lambda m:f'href="https://{m[1]}.enalmar.uk/{l+"/" if l in SITES[m[1]]["langs"] and (m[2] or "") in SITES[m[1]]["pages"] else ""}{m[2] or ""}"',o)
             wr(D+l+'/'+p+'index.html',dress(o,c,p,l))
     sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

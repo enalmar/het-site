@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple Health als JSON exportieren und aktuell halten</title>
+<meta name="description" content="Eine JSON-Datei mit den letzten 1, 7 oder 30 Tagen aus Apple Health, in iCloud Drive oder einem Ordner deiner Wahl. Für KI-Tools, Skripte und Dashboards.">
+<link rel="canonical" href="https://het.enalmar.uk/de/apple-health-to-json/">
+<!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://het.enalmar.uk/apple-health-to-json/">
+<link rel="alternate" hreflang="de" href="https://het.enalmar.uk/de/apple-health-to-json/">
+<link rel="alternate" hreflang="es" href="https://het.enalmar.uk/es/apple-health-to-json/">
+<link rel="alternate" hreflang="fr" href="https://het.enalmar.uk/fr/apple-health-to-json/">
+<link rel="alternate" hreflang="it" href="https://het.enalmar.uk/it/apple-health-to-json/">
+<link rel="alternate" hreflang="ja" href="https://het.enalmar.uk/ja/apple-health-to-json/">
+<link rel="alternate" hreflang="zh-Hans" href="https://het.enalmar.uk/zh-Hans/apple-health-to-json/">
+<link rel="alternate" hreflang="zh-Hant" href="https://het.enalmar.uk/zh-Hant/apple-health-to-json/">
+<link rel="alternate" hreflang="x-default" href="https://het.enalmar.uk/apple-health-to-json/">
+<!-- /i18n:head -->
+<meta property="og:locale" content="de_DE">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Health Export Tool">
+<meta property="og:url" content="https://het.enalmar.uk/de/apple-health-to-json/">
+<meta property="og:title" content="Apple Health als JSON exportieren und aktuell halten">
+<meta property="og:description" content="Eine JSON-Datei mit den letzten 1, 7 oder 30 Tagen aus Apple Health, in iCloud Drive oder einem Ordner deiner Wahl. Für KI-Tools, Skripte und Dashboards.">
+<meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Apple Health als JSON exportieren und aktuell halten", "description": "Eine JSON-Datei mit den letzten 1, 7 oder 30 Tagen aus Apple Health, in iCloud Drive oder einem Ordner deiner Wahl. Für KI-Tools, Skripte und Dashboards.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "mainEntityOfPage": "https://het.enalmar.uk/de/apple-health-to-json/", "image": "https://het.enalmar.uk/assets/og.png", "author": {"@type": "Organization", "name": "Enalmar", "url": "https://enalmar.uk/"}, "about": {"@type": "SoftwareApplication", "name": "Health Export Tool", "url": "https://het.enalmar.uk/"}, "inLanguage": "de"}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../" style="color:inherit">
+        <img src="../../assets/icon-1024.png" alt="" width="36" height="36">
+        <span>HET</span>
+      </a>
+      <nav><a href="../">Startseite</a><a href="../../privacy/">Datenschutz</a></nav>
+    </div>
+  </div>
+</header>
+
+<section class="prose">
+  <div class="wrap narrow">
+    <p class="eyebrow">Anleitung</p>
+    <h1 style="font-size:clamp(28px,4.4vw,40px);font-weight:700">Apple Health als JSON exportieren und aktuell halten</h1>
+    <p class="lead">Apple Health hat keinen JSON-Export. Health Export Tool schreibt die Datei auf deinem iPhone und hält sie in einem Ordner deiner Wahl aktuell.</p>
+<h2>So richtest du es ein</h2>
+<ol><li>Öffne <a href="../">Health Export Tool</a> und tippe auf <strong>Eine Datei aktuell halten</strong>.</li><li>Tippe auf <strong>Ordner wählen</strong> und wähle einen in iCloud Drive oder „Auf meinem iPhone“.</li><li>Wähle 1, 7 oder 30 Tage.</li></ol>
+<p>Die Datei heißt <code>HET Health.json</code>. Jede Aktualisierung ersetzt sie, Name und Ort bleiben also gleich. In iCloud Drive kommt sie auch auf deinen Mac oder PC.</p>
+<h2>So sieht ein Tag aus</h2>
+<pre><code>{&quot;date&quot;: &quot;2026-12-31&quot;,
+ &quot;sleep&quot;: {&quot;asleep_minutes&quot;: 432,
+           &quot;deep_minutes&quot;: 84,
+           &quot;rem_minutes&quot;: 110},
+ &quot;steps&quot;: 8828,
+ &quot;heart_rate&quot;: {&quot;average&quot;: 89.4, &quot;min&quot;: 43, &quot;max&quot;: 159},
+ &quot;resting_heart_rate&quot;: 49}</code></pre>
+<p>Das ist ein Teil eines Tages. Die Datei enthält dasselbe für jede Datenart, die du hast, dazu Trainings und Symptome. Bei 1 oder 7 Tagen sind auch Herzfrequenz und Schritte pro Stunde dabei.</p>
+<h2>Wann sie aktualisiert wird</h2>
+<p>Jedes Mal, wenn du HET öffnest, und im Hintergrund, wenn iOS es erlaubt. Den Zeitpunkt bestimmt iOS, und Health ist nicht lesbar, solange das iPhone gesperrt ist. Verlass dich also nicht auf eine genaue Uhrzeit.</p>
+<h2>Wofür du sie nutzen kannst</h2>
+<ul><li>Ein KI-Tool auf dem Computer liest die letzten Tage aus einem synchronisierten Ordner.</li><li>Ein Skript, das jeden Tag in deine eigene Datenbank einträgt.</li><li>Ein Dashboard für zu Hause.</li></ul>
+<h2>Brauchst du den ganzen Verlauf?</h2>
+<p>Die JSON-Datei ist für die letzten Tage gedacht. Für alles nutze den vollständigen Export: <a href="../export-apple-health-to-csv/">CSV-Dateien für Gesundheitsdaten</a> und <a href="../apple-health-to-garmin-strava/">FIT-Dateien für Trainings</a>.</p>
+<h2>Health Export Tool laden</h2>
+<p>Ein vollständiger Export mit bis zu 25 Trainings und 7 Tagen Gesundheitsdaten ist kostenlos. Eine einmalige Zahlung von 9,99&nbsp;€ schaltet Exporte ohne Limit, die Datei, die aktuell bleibt, und die Fragen an deine KI frei. Es ist kein Abo. <a href="https://apps.apple.com/app/id6832320729">Lade die App im App Store</a> oder <a href="../">sieh dir an, wie sie funktioniert</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Health Export Tool</span>
+      <span class="spacer"></span>
+      <a href="../">Startseite</a>
+      <a href="../ask-ai-about-apple-health/">KI nach Apple Health fragen</a>
+      <a href="../apple-health-to-json/">Apple Health als JSON</a>
+      <a href="../export-apple-health-to-csv/">Apple Health als CSV</a>
+      <a href="../apple-health-to-garmin-strava/">Apple Health zu Garmin oder Strava</a>
+      <a href="../back-up-apple-health/">Apple Health sichern</a>
+      <a href="../../privacy/">Datenschutz</a>
+      <a href="../../support/">Support</a>
+      <a href="https://hit.enalmar.uk/de/">Health Import Tool</a>
+    </div>
+    <!-- i18n:langs --><div class="row langs"><a href="../../apple-health-to-json/" lang="en" hreflang="en">English</a><span lang="de" aria-current="true">Deutsch</span><a href="../../es/apple-health-to-json/" lang="es" hreflang="es">Español</a><a href="../../fr/apple-health-to-json/" lang="fr" hreflang="fr">Français</a><a href="../../it/apple-health-to-json/" lang="it" hreflang="it">Italiano</a><a href="../../ja/apple-health-to-json/" lang="ja" hreflang="ja">日本語</a><a href="../../zh-Hans/apple-health-to-json/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../../zh-Hant/apple-health-to-json/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></div><!-- /i18n:langs -->
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e138a4d67e66457a89bc457fbd894b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
