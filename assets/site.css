@@ -432,3 +432,10 @@ footer .legal{margin-top:18px;max-width:80ch;font-size:13px}
 
 .prose pre{margin:20px 0;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-x:auto;font-size:14px;line-height:1.55}
 .prose pre code{background:none;padding:0;font-size:inherit}
+
+/* Language list in the footer, and type settings for Japanese and Chinese. */
+footer .langs{margin-top:18px;font-size:14px}
+footer .langs span{color:var(--text)}
+:lang(ja) h1,:lang(ja) h2,:lang(ja) h3,:lang(zh-Hans) h1,:lang(zh-Hans) h2,:lang(zh-Hans) h3,:lang(zh-Hant) h1,:lang(zh-Hant) h2,:lang(zh-Hant) h3{letter-spacing:0;line-height:1.25;max-width:none}
+:lang(ja) h1,:lang(ja) h2,:lang(ja) h3{word-break:auto-phrase}
+:lang(ja) .hero h1,:lang(zh-Hans) .hero h1,:lang(zh-Hant) .hero h1{font-size:clamp(34px,5vw,60px)}

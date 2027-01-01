@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>苹果健康运动记录怎么导出到佳明、Strava、TrainingPeaks</title>
+<meta name="description" content="把 Apple Watch 和苹果健康中的运动记录转成带路线和心率的 FIT 文件，再上传到 Garmin Connect（佳明）、Strava、TrainingPeaks 或 Intervals.icu。">
+<link rel="canonical" href="https://het.enalmar.uk/zh-Hans/apple-health-to-garmin-strava/">
+<!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://het.enalmar.uk/apple-health-to-garmin-strava/">
+<link rel="alternate" hreflang="ja" href="https://het.enalmar.uk/ja/apple-health-to-garmin-strava/">
+<link rel="alternate" hreflang="zh-Hans" href="https://het.enalmar.uk/zh-Hans/apple-health-to-garmin-strava/">
+<link rel="alternate" hreflang="zh-Hant" href="https://het.enalmar.uk/zh-Hant/apple-health-to-garmin-strava/">
+<link rel="alternate" hreflang="x-default" href="https://het.enalmar.uk/apple-health-to-garmin-strava/">
+<!-- /i18n:head -->
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Health Export Tool">
+<meta property="og:url" content="https://het.enalmar.uk/zh-Hans/apple-health-to-garmin-strava/">
+<meta property="og:title" content="苹果健康运动记录怎么导出到佳明、Strava、TrainingPeaks">
+<meta property="og:description" content="把 Apple Watch 和苹果健康中的运动记录转成带路线和心率的 FIT 文件，再上传到 Garmin Connect（佳明）、Strava、TrainingPeaks 或 Intervals.icu。">
+<meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "苹果健康运动记录怎么导出到佳明、Strava、TrainingPeaks", "description": "把 Apple Watch 和苹果健康中的运动记录转成带路线和心率的 FIT 文件，再上传到 Garmin Connect（佳明）、Strava、TrainingPeaks 或 Intervals.icu。", "datePublished": "2026-12-22", "dateModified": "DATE", "mainEntityOfPage": "https://het.enalmar.uk/zh-Hans/apple-health-to-garmin-strava/", "image": "https://het.enalmar.uk/assets/og.png", "author": {"@type": "Organization", "name": "Enalmar", "url": "https://enalmar.uk/"}, "about": {"@type": "SoftwareApplication", "name": "Health Export Tool", "url": "https://het.enalmar.uk/"}, "inLanguage": "zh-Hans"}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../" style="color:inherit">
+        <img src="../../assets/icon-1024.png" alt="" width="36" height="36">
+        <span>HET</span>
+      </a>
+      <nav><a href="../">首页</a><a href="../../privacy/">隐私</a></nav>
+    </div>
+  </div>
+</header>
+
+<section class="prose">
+  <div class="wrap narrow">
+    <p class="eyebrow">指南</p>
+    <h1 style="font-size:clamp(28px,4.4vw,40px);font-weight:700">苹果健康运动记录怎么导出到佳明、Strava、TrainingPeaks</h1>
+    <p class="lead">训练平台要的是 FIT 文件，而“健康”App 不会生成。先把体能训练转换好，剩下的就只是上传。</p>
+<h2>为什么 Apple 自带的导出不适用</h2>
+<p>“健康”App 可以导出你的全部数据，但格式是 XML。Garmin Connect、Strava 和 TrainingPeaks 导入的是 FIT 这类活动文件，而不是 Apple 的 XML。</p>
+<h2>1. 把体能训练转成 FIT 文件</h2>
+<ol><li>打开 <a href="../">Health Export Tool</a>，允许它读取“健康”。</li><li>iOS 询问要共享多长时间的历史数据时，选择<strong>所有已记录的数据</strong>。如果选“过去30天”，就只能得到 30 天的数据。</li><li>打开<strong>导出全部</strong>，点按“导出”，处理过程中保持 App 打开。</li><li>将 zip 保存到“文件”，或隔空投送到电脑，然后解压。</li></ol>
+<p>Workouts 文件夹中，每次体能训练都有一个 FIT 文件，包含路线和心率，不管是哪款手表或 App 记录的。</p>
+<h2>2. 上传</h2>
+<ul><li><strong>Garmin Connect：</strong>在网页版登录，找到“导入数据”，然后选择 FIT 文件。</li><li><strong>Strava：</strong>使用网站上的“上传”功能。一次可以选择多个文件，历史记录较多时请分批上传。</li><li><strong>Intervals.icu：</strong>将文件拖到网页上的上传区域。</li><li><strong>TrainingPeaks 和其他平台：</strong>大多数能接收手表文件的平台都支持 FIT。</li></ul>
+<p>各平台都有自己的限制，菜单位置也会不时变动，所以请把这些当作大致指引，而不是精确步骤。</p>
+<h2>获取 Health Export Tool</h2>
+<p>完整导出最多 25 项体能训练和 7 天的健康数据是免费的。一次性支付 ¥68，即可解锁无限制导出、自动更新的文件，以及向 AI 提问。不是订阅。<a href="https://apps.apple.com/app/id6832320729">从 App Store 下载</a>，或<a href="../">了解使用方法</a>。</p>
+<p>想反过来导入？<a href="https://hit.enalmar.uk/zh-Hans/">Health Import Tool</a> 可以把 Garmin、Google 和 Strava 的导出文件导入“健康”。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Health Export Tool</span>
+      <span class="spacer"></span>
+      <a href="../">首页</a>
+      <a href="../ask-ai-about-apple-health/">用 AI 分析苹果健康数据</a>
+      <a href="../apple-health-to-json/">苹果健康导出 JSON</a>
+      <a href="../export-apple-health-to-csv/">苹果健康导出 CSV</a>
+      <a href="../apple-health-to-garmin-strava/">苹果健康导出到 Garmin 或 Strava</a>
+      <a href="../back-up-apple-health/">备份苹果健康</a>
+      <a href="../../privacy/">隐私</a>
+      <a href="../../support/">支持</a>
+    </div>
+    <!-- i18n:langs --><div class="row langs"><a href="../../apple-health-to-garmin-strava/" lang="en" hreflang="en">English</a><a href="../../ja/apple-health-to-garmin-strava/" lang="ja" hreflang="ja">日本語</a><span lang="zh-Hans" aria-current="true">简体中文</span><a href="../../zh-Hant/apple-health-to-garmin-strava/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></div><!-- /i18n:langs -->
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e138a4d67e66457a89bc457fbd894b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

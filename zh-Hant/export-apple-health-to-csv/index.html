@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apple 健康資料匯出 CSV：用 Excel、Google 試算表打開</title>
+<meta name="description" content="Apple「健康」匯出的是 XML，試算表很難處理。用 iPhone 將心率、睡眠、步數、體重和其他各種資料匯出為 CSV 檔案。">
+<link rel="canonical" href="https://het.enalmar.uk/zh-Hant/export-apple-health-to-csv/">
+<!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://het.enalmar.uk/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="ja" href="https://het.enalmar.uk/ja/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="zh-Hans" href="https://het.enalmar.uk/zh-Hans/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="zh-Hant" href="https://het.enalmar.uk/zh-Hant/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="x-default" href="https://het.enalmar.uk/export-apple-health-to-csv/">
+<!-- /i18n:head -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Health Export Tool">
+<meta property="og:url" content="https://het.enalmar.uk/zh-Hant/export-apple-health-to-csv/">
+<meta property="og:title" content="Apple 健康資料匯出 CSV：用 Excel、Google 試算表打開">
+<meta property="og:description" content="Apple「健康」匯出的是 XML，試算表很難處理。用 iPhone 將心率、睡眠、步數、體重和其他各種資料匯出為 CSV 檔案。">
+<meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Apple 健康資料匯出 CSV：用 Excel、Google 試算表打開", "description": "Apple「健康」匯出的是 XML，試算表很難處理。用 iPhone 將心率、睡眠、步數、體重和其他各種資料匯出為 CSV 檔案。", "datePublished": "2026-12-22", "dateModified": "DATE", "mainEntityOfPage": "https://het.enalmar.uk/zh-Hant/export-apple-health-to-csv/", "image": "https://het.enalmar.uk/assets/og.png", "author": {"@type": "Organization", "name": "Enalmar", "url": "https://enalmar.uk/"}, "about": {"@type": "SoftwareApplication", "name": "Health Export Tool", "url": "https://het.enalmar.uk/"}, "inLanguage": "zh-Hant"}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../" style="color:inherit">
+        <img src="../../assets/icon-1024.png" alt="" width="36" height="36">
+        <span>HET</span>
+      </a>
+      <nav><a href="../">首頁</a><a href="../../privacy/">隱私權</a></nav>
+    </div>
+  </div>
+</header>
+
+<section class="prose">
+  <div class="wrap narrow">
+    <p class="eyebrow">教學</p>
+    <h1 style="font-size:clamp(28px,4.4vw,40px);font-weight:700">Apple 健康資料匯出 CSV：用 Excel、Google 試算表打開</h1>
+    <p class="lead">Apple「健康」可以給你所有資料，但格式是 XML。要在 Excel、Numbers 或 Google 試算表中打開，你需要的是 CSV。</p>
+<h2>內建方法：XML</h2>
+<ol><li>在 iPhone 上打開「健康」App，點一下你的照片或姓名縮寫。</li><li>點一下<strong>輸出所有健康資料</strong>，然後選擇要傳送到哪裡。</li></ol>
+<p>這是免費的，如果你要自己寫腳本，用這個就對了。資料的<a href="https://support.apple.com/guide/iphone/share-your-health-data-iph5ede58c3d/ios" rel="noopener">格式為 XML</a>，不先轉換的話，很難在試算表中閱讀。</p>
+<h2>試算表適用的方法：CSV</h2>
+<ol><li>打開 <a href="../">Health Export Tool</a>，允許讀取你要的資料類型。</li><li>當 iOS 詢問要分享多少歷史資料時，選擇<strong>所有記錄的資料</strong>。</li><li>打開<strong>匯出全部</strong>，點一下「匯出」並保持 App 開啟，然後將 zip 分享到「檔案」或電腦。</li></ol>
+<p>裡面每種資料各有一個資料夾：心率、心率變異性、睡眠、步數、體重、血壓、VO2 max 等。心率這類筆數很多的資料會按月分檔，讓每個檔案都小到可以打開。每個資料夾中都有 readme 說明各欄的內容。</p>
+<h2>分析之前</h2>
+<ul><li><strong>時間為 UTC。</strong>如果要看一天中的時段，請先換算。</li><li><strong>單位寫在欄位名稱中。</strong></li><li><strong>每一列都標明由哪個 App 和裝置記錄。</strong>如果手機和手錶都有計步，請一次只加總一個來源。</li><li><strong>不包含臨床健康記錄。</strong></li></ul>
+<h2>只匯出了 30 天的資料</h2>
+<p>這是因為 iOS 設定為只分享過去 30 天。請在設定 › App › 健康 › 資料權限與裝置 › HET 中更改，然後再次匯出。</p>
+<h2>取得 Health Export Tool</h2>
+<p>可免費完整匯出最多 25 次體能訓練和 7 天的健康資料。一次付費 NT$320，即可解鎖無限制匯出、自動更新的檔案，以及向 AI 提問。不是訂閱。<a href="https://apps.apple.com/app/id6832320729">在 App Store 下載</a>，或<a href="../">看看使用方式</a>。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Health Export Tool</span>
+      <span class="spacer"></span>
+      <a href="../">首頁</a>
+      <a href="../ask-ai-about-apple-health/">向 AI 詢問 Apple 健康資料</a>
+      <a href="../apple-health-to-json/">Apple 健康資料轉 JSON</a>
+      <a href="../export-apple-health-to-csv/">Apple 健康資料轉 CSV</a>
+      <a href="../apple-health-to-garmin-strava/">Apple 健康匯出到 Garmin 或 Strava</a>
+      <a href="../back-up-apple-health/">備份 Apple 健康資料</a>
+      <a href="../../privacy/">隱私權</a>
+      <a href="../../support/">支援</a>
+    </div>
+    <!-- i18n:langs --><div class="row langs"><a href="../../export-apple-health-to-csv/" lang="en" hreflang="en">English</a><a href="../../ja/export-apple-health-to-csv/" lang="ja" hreflang="ja">日本語</a><a href="../../zh-Hans/export-apple-health-to-csv/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><span lang="zh-Hant" aria-current="true">繁體中文</span></div><!-- /i18n:langs -->
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e138a4d67e66457a89bc457fbd894b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

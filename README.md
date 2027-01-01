@@ -140,3 +140,17 @@ In a headless Chrome driven over the DevTools protocol, scrolling the page did
 fire the observer and every one of the 30 sections ended up revealed, at both
 1440px and 390px. That is a check, not a person watching it in a normal
 window; look at it once in Safari before relying on the effect.
+
+## Languages
+
+English is the source. `ja`, `zh-Hans` and `zh-Hant` are built from it, so never edit
+those folders by hand. After changing an English page:
+
+```bash
+python3 tools/i18n/build.py extract   # refresh tools/i18n/en.json
+python3 tools/i18n/build.py check     # lists texts with no translation yet
+python3 tools/i18n/build.py build     # writes the language folders and sitemap.xml
+```
+
+Translations are in `tools/i18n/<lang>.json`, by the id in `en.json`. Support and
+privacy are in English only.

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AppleヘルスケアのワークアウトをGarminやStravaに移す方法</title>
+<meta name="description" content="Apple Watchやヘルスケアのワークアウトをルートと心拍数付きのFITに変換し、Garmin Connect、Strava、TrainingPeaks、Intervals.icuにアップロードする手順です。">
+<link rel="canonical" href="https://het.enalmar.uk/ja/apple-health-to-garmin-strava/">
+<!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://het.enalmar.uk/apple-health-to-garmin-strava/">
+<link rel="alternate" hreflang="ja" href="https://het.enalmar.uk/ja/apple-health-to-garmin-strava/">
+<link rel="alternate" hreflang="zh-Hans" href="https://het.enalmar.uk/zh-Hans/apple-health-to-garmin-strava/">
+<link rel="alternate" hreflang="zh-Hant" href="https://het.enalmar.uk/zh-Hant/apple-health-to-garmin-strava/">
+<link rel="alternate" hreflang="x-default" href="https://het.enalmar.uk/apple-health-to-garmin-strava/">
+<!-- /i18n:head -->
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Health Export Tool">
+<meta property="og:url" content="https://het.enalmar.uk/ja/apple-health-to-garmin-strava/">
+<meta property="og:title" content="AppleヘルスケアのワークアウトをGarminやStravaに移す方法">
+<meta property="og:description" content="Apple Watchやヘルスケアのワークアウトをルートと心拍数付きのFITに変換し、Garmin Connect、Strava、TrainingPeaks、Intervals.icuにアップロードする手順です。">
+<meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AppleヘルスケアのワークアウトをGarminやStravaに移す方法", "description": "Apple Watchやヘルスケアのワークアウトをルートと心拍数付きのFITに変換し、Garmin Connect、Strava、TrainingPeaks、Intervals.icuにアップロードする手順です。", "datePublished": "2026-12-22", "dateModified": "DATE", "mainEntityOfPage": "https://het.enalmar.uk/ja/apple-health-to-garmin-strava/", "image": "https://het.enalmar.uk/assets/og.png", "author": {"@type": "Organization", "name": "Enalmar", "url": "https://enalmar.uk/"}, "about": {"@type": "SoftwareApplication", "name": "Health Export Tool", "url": "https://het.enalmar.uk/"}, "inLanguage": "ja"}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../" style="color:inherit">
+        <img src="../../assets/icon-1024.png" alt="" width="36" height="36">
+        <span>HET</span>
+      </a>
+      <nav><a href="../">ホーム</a><a href="../../privacy/">プライバシー</a></nav>
+    </div>
+  </div>
+</header>
+
+<section class="prose">
+  <div class="wrap narrow">
+    <p class="eyebrow">ガイド</p>
+    <h1 style="font-size:clamp(28px,4.4vw,40px);font-weight:700">AppleヘルスケアのワークアウトをGarminやStravaに移す方法</h1>
+    <p class="lead">トレーニングサービスで必要なのはFITファイルですが、ヘルスケアでは作れません。先にワークアウトを変換すれば、あとはアップロードするだけです。</p>
+<h2>ヘルスケアアプリの書き出しでは移せない理由</h2>
+<p>ヘルスケアアプリはすべてのデータを書き出せますが、形式はXMLです。Garmin Connect、Strava、TrainingPeaksが読み込むのはFITなどのアクティビティファイルで、AppleのXMLには対応していません。</p>
+<h2>1. ワークアウトをFITファイルにする</h2>
+<ol><li><a href="../">Health Export Tool</a>を開き、ヘルスケアの読み取りを許可します。</li><li>共有する期間をiOSに聞かれたら、<strong>すべての記録済みデータと今後のデータ</strong>を選びます。「過去30日間と今後のデータ」を選ぶと、30日分しかエクスポートされません。</li><li><strong>すべてエクスポート</strong>を開いて「エクスポート」を押し、終わるまでアプリを開いたままにします。</li><li>ZIPを「ファイル」に保存するか、AirDropでMacに送り、解凍します。</li></ol>
+<p>Workoutsフォルダには、どのウォッチやアプリで記録したものでも、ワークアウト1件につき1つのFITファイルが、ルートと心拍数付きで入っています。</p>
+<h2>2. アップロードする</h2>
+<ul><li><strong>Garmin Connect：</strong>Web版にサインインし、「データのインポート」を探して、FITファイルを選びます。</li><li><strong>Strava：</strong>Webサイトのアップロード機能を使います。一度に複数のファイルを選べるので、履歴が長い場合は何回かに分けて進めます。</li><li><strong>Intervals.icu：</strong>Web版のアップロード欄にファイルをドラッグします。</li><li><strong>TrainingPeaksなど：</strong>ウォッチのファイルを読み込めるサービスは、ほとんどがFITに対応しています。</li></ul>
+<p>上限はサービスごとに異なり、メニューの場所も変わることがあります。細かい手順ではなく、目安としてご覧ください。</p>
+<h2>Health Export Toolを入手</h2>
+<p>ワークアウト25件と7日分の健康データまで、無料でエクスポートできます。1,500円を1回支払うと、無制限のエクスポート、ファイルの自動更新、AIへの質問が使えます。サブスクリプションではありません。<a href="https://apps.apple.com/app/id6832320729">App Storeからダウンロード</a>するか、<a href="../">使い方を見る</a>。</p>
+<p>反対に、ヘルスケアへ取り込みたい場合は、<a href="https://hit.enalmar.uk/ja/">Health Import Tool</a>でGarmin、Google、Stravaのデータをインポートできます。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Health Export Tool</span>
+      <span class="spacer"></span>
+      <a href="../">ホーム</a>
+      <a href="../ask-ai-about-apple-health/">ヘルスケアのデータをAIに質問</a>
+      <a href="../apple-health-to-json/">ヘルスケアをJSONに</a>
+      <a href="../export-apple-health-to-csv/">ヘルスケアをCSVに</a>
+      <a href="../apple-health-to-garmin-strava/">ヘルスケアからGarmin・Stravaへ</a>
+      <a href="../back-up-apple-health/">ヘルスケアのバックアップ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="../../support/">サポート</a>
+    </div>
+    <!-- i18n:langs --><div class="row langs"><a href="../../apple-health-to-garmin-strava/" lang="en" hreflang="en">English</a><span lang="ja" aria-current="true">日本語</span><a href="../../zh-Hans/apple-health-to-garmin-strava/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../../zh-Hant/apple-health-to-garmin-strava/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></div><!-- /i18n:langs -->
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e138a4d67e66457a89bc457fbd894b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

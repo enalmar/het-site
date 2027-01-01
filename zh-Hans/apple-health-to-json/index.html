@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>苹果健康数据怎么导出为 JSON 并自动更新</title>
+<meta name="description" content="在 iCloud 云盘或任意文件夹中保存一个 JSON 文件，包含苹果健康最近 1、7 或 30 天的数据，由 iPhone 更新。适合 AI 工具、脚本和数据面板。">
+<link rel="canonical" href="https://het.enalmar.uk/zh-Hans/apple-health-to-json/">
+<!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://het.enalmar.uk/apple-health-to-json/">
+<link rel="alternate" hreflang="ja" href="https://het.enalmar.uk/ja/apple-health-to-json/">
+<link rel="alternate" hreflang="zh-Hans" href="https://het.enalmar.uk/zh-Hans/apple-health-to-json/">
+<link rel="alternate" hreflang="zh-Hant" href="https://het.enalmar.uk/zh-Hant/apple-health-to-json/">
+<link rel="alternate" hreflang="x-default" href="https://het.enalmar.uk/apple-health-to-json/">
+<!-- /i18n:head -->
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Health Export Tool">
+<meta property="og:url" content="https://het.enalmar.uk/zh-Hans/apple-health-to-json/">
+<meta property="og:title" content="苹果健康数据怎么导出为 JSON 并自动更新">
+<meta property="og:description" content="在 iCloud 云盘或任意文件夹中保存一个 JSON 文件，包含苹果健康最近 1、7 或 30 天的数据，由 iPhone 更新。适合 AI 工具、脚本和数据面板。">
+<meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "苹果健康数据怎么导出为 JSON 并自动更新", "description": "在 iCloud 云盘或任意文件夹中保存一个 JSON 文件，包含苹果健康最近 1、7 或 30 天的数据，由 iPhone 更新。适合 AI 工具、脚本和数据面板。", "datePublished": "DATE", "dateModified": "DATE", "mainEntityOfPage": "https://het.enalmar.uk/zh-Hans/apple-health-to-json/", "image": "https://het.enalmar.uk/assets/og.png", "author": {"@type": "Organization", "name": "Enalmar", "url": "https://enalmar.uk/"}, "about": {"@type": "SoftwareApplication", "name": "Health Export Tool", "url": "https://het.enalmar.uk/"}, "inLanguage": "zh-Hans"}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../" style="color:inherit">
+        <img src="../../assets/icon-1024.png" alt="" width="36" height="36">
+        <span>HET</span>
+      </a>
+      <nav><a href="../">首页</a><a href="../../privacy/">隐私</a></nav>
+    </div>
+  </div>
+</header>
+
+<section class="prose">
+  <div class="wrap narrow">
+    <p class="eyebrow">指南</p>
+    <h1 style="font-size:clamp(28px,4.4vw,40px);font-weight:700">苹果健康数据怎么导出为 JSON 并自动更新</h1>
+    <p class="lead">“健康”App 没有 JSON 导出功能。Health Export Tool 会在你的 iPhone 上生成一个 JSON 文件，并在你选择的文件夹中保持更新。</p>
+<h2>设置方法</h2>
+<ol><li>打开 <a href="../">Health Export Tool</a>，轻点<strong>自动更新文件</strong>。</li><li>轻点<strong>选择文件夹</strong>，在 iCloud 云盘或“我的 iPhone”中选一个。</li><li>选择 1、7 或 30 天。</li></ol>
+<p>文件名为 <code>HET Health.json</code>。每次更新都会替换它，因此名称和位置保持不变。存放在 iCloud 云盘中时，你的 Mac 或 PC 也能使用。</p>
+<h2>一天的数据是什么样的</h2>
+<pre><code>{&quot;date&quot;: &quot;2026-12-31&quot;,
+ &quot;sleep&quot;: {&quot;asleep_minutes&quot;: 432,
+           &quot;deep_minutes&quot;: 84,
+           &quot;rem_minutes&quot;: 110},
+ &quot;steps&quot;: 8828,
+ &quot;heart_rate&quot;: {&quot;average&quot;: 89.4, &quot;min&quot;: 43, &quot;max&quot;: 159},
+ &quot;resting_heart_rate&quot;: 49}</code></pre>
+<p>这是一天中的部分数据。你的其他各种数据在文件中也是这样列出的，另外还有体能训练和症状。选择 1 天或 7 天时，还会包含每小时的心率和步数。</p>
+<h2>什么时候更新</h2>
+<p>每次打开 HET 时都会更新；iOS 允许时，也会在后台更新。具体时间由 iOS 决定，而且 iPhone 锁定时无法读取“健康”，所以不要指望它在某个准确的时间更新。</p>
+<h2>可以用来做什么</h2>
+<ul><li>让电脑上的 AI 工具从同步文件夹中读取最近几天的数据。</li><li>用脚本把每天的数据加入你自己的数据库。</li><li>家庭数据面板。</li></ul>
+<h2>需要全部历史数据？</h2>
+<p>JSON 文件适合最近几天的数据。如果需要全部数据，请使用完整导出：<a href="../export-apple-health-to-csv/">健康数据为 CSV 文件</a>，<a href="../apple-health-to-garmin-strava/">体能训练为 FIT 文件</a>。</p>
+<h2>获取 Health Export Tool</h2>
+<p>完整导出最多 25 项体能训练和 7 天的健康数据是免费的。一次性支付 ¥68，即可解锁无限制导出、自动更新的文件，以及向 AI 提问。不是订阅。<a href="https://apps.apple.com/app/id6832320729">从 App Store 下载</a>，或<a href="../">了解使用方法</a>。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Health Export Tool</span>
+      <span class="spacer"></span>
+      <a href="../">首页</a>
+      <a href="../ask-ai-about-apple-health/">用 AI 分析苹果健康数据</a>
+      <a href="../apple-health-to-json/">苹果健康导出 JSON</a>
+      <a href="../export-apple-health-to-csv/">苹果健康导出 CSV</a>
+      <a href="../apple-health-to-garmin-strava/">苹果健康导出到 Garmin 或 Strava</a>
+      <a href="../back-up-apple-health/">备份苹果健康</a>
+      <a href="../../privacy/">隐私</a>
+      <a href="../../support/">支持</a>
+    </div>
+    <!-- i18n:langs --><div class="row langs"><a href="../../apple-health-to-json/" lang="en" hreflang="en">English</a><a href="../../ja/apple-health-to-json/" lang="ja" hreflang="ja">日本語</a><span lang="zh-Hans" aria-current="true">简体中文</span><a href="../../zh-Hant/apple-health-to-json/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></div><!-- /i18n:langs -->
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e138a4d67e66457a89bc457fbd894b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

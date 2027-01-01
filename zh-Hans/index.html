@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>苹果健康数据导出：CSV、JSON、FIT，还能问 AI | HET</title>
+<meta name="description" content="把苹果健康（Apple Health）的全部数据导出为 CSV 和 FIT 文件，在 iCloud 云盘中自动更新 JSON 文件，或向 AI 询问健康数据。无需账户，没有服务器。">
+<link rel="canonical" href="https://het.enalmar.uk/zh-Hans/">
+<!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://het.enalmar.uk/">
+<link rel="alternate" hreflang="ja" href="https://het.enalmar.uk/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://het.enalmar.uk/zh-Hans/">
+<link rel="alternate" hreflang="zh-Hant" href="https://het.enalmar.uk/zh-Hant/">
+<link rel="alternate" hreflang="x-default" href="https://het.enalmar.uk/">
+<!-- /i18n:head -->
+<meta property="og:locale" content="zh_CN">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://het.enalmar.uk/zh-Hans/">
+<meta property="og:title" content="Health Export Tool：你的苹果健康（Apple Health）数据，送到你需要的地方">
+<meta property="og:description" content="把苹果健康（Apple Health）的全部数据导出为 CSV 和 FIT 文件，在 iCloud 云盘中自动更新 JSON 文件，或向 AI 询问健康数据。无需账户，没有服务器。">
+<meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+<meta name="apple-itunes-app" content="app-id=6832320729">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Health Export Tool", "applicationCategory": "HealthApplication", "operatingSystem": "iOS 18.0 or later", "softwareVersion": "2.0", "featureList": ["将苹果健康的全部数据导出为 CSV", "将体能训练导出为 FIT 文件", "在 iCloud 云盘或其他文件夹中自动更新 JSON 文件", "向 AI App 询问你的健康数据", "备份苹果健康，或迁移到新的 Apple 账户"], "description": "用三种方式取出苹果健康（Apple Health）中的数据：完整导出为一个包含 FIT 和 CSV 文件的 zip；在你选择的文件夹中自动更新包含最近几天数据的 JSON 文件；把你的问题和健康数据放进一个文件，供你使用的 AI App 读取。绝不写入“健康”。", "url": "https://het.enalmar.uk/zh-Hans/", "installUrl": "https://apps.apple.com/app/id6832320729", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY", "description": "免费下载。可免费导出 25 项体能训练和 7 天的健康数据。一次性支付 ¥68 的 App 内购买即可解锁无限制导出、自动更新的文件，以及向 AI 提问。"}, "image": "https://het.enalmar.uk/assets/og.png", "publisher": {"@type": "Organization", "name": "Enalmar", "url": "https://enalmar.uk/"}, "inLanguage": "zh-Hans"}</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="./">
+        <img src="../assets/icon-1024.png" alt="" width="32" height="32">
+        <span>HET</span>
+      </a>
+      <nav>
+        <a href="#ways">三种方式</a>
+        <a href="#zip">zip 里有什么</a>
+        <a href="#price">价格</a>
+        <a href="../privacy/">隐私</a>
+      </nav>
+      <a class="store-mini" href="https://apps.apple.com/app/id6832320729">
+        <img src="../assets/brands/app-store-badge.svg" alt="从 App Store 下载" width="120" height="40"></a>
+    </div>
+  </div>
+</header>
+
+<!-- ─────────────────────────────  Hero  ───────────────────────────────── -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy fade">
+        <h1>你的苹果健康数据，送到你需要的地方</h1>
+        <p class="lede">把全部数据导出为一个 zip，让一个文件始终包含最近几天的数据，或向 AI 询问你的健康数据。HET 在你的 iPhone 上生成文件，文件只会去往你发送的地方。</p>
+        <div class="cta-row">
+          <a class="store" href="https://apps.apple.com/app/id6832320729">
+            <img src="../assets/brands/app-store-badge.svg" alt="从 App Store 下载" width="162" height="54"></a>
+          <p class="price-line">免费：25 项体能训练和 7 天数据的 zip。<br>其余功能一次性支付 ¥68。</p>
+        </div>
+      </div>
+
+      <div class="hero-devices fade" data-delay="1">
+        <figure class="device back">
+          <div class="screen"><img decoding="async" src="../screenshots/files-zip.jpg" width="1020" height="2216"
+               alt="“文件”App 中解压后的 HET 导出内容：Health Data 文件夹、README 和 Workouts 文件夹。"></div>
+        </figure>
+        <figure class="device front">
+          <div class="screen"><img decoding="async" fetchpriority="high" src="../screenshots/zh-Hans/home-dark.webp" width="1020" height="2216"
+               alt="深色模式下 Health Export Tool 的首页，有三个选项：“导出全部”“自动更新文件”和“向 AI 询问健康数据”。"></div>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sources fade" data-delay="2">
+      <p>体能训练为 FIT 文件，以下平台都能导入</p>
+      <ul class="logo-row" role="list">
+        <li><svg class="logo garmin" viewBox="0 0 24 6.508" role="img" aria-label="Garmin Connect"><use href="../assets/brands/logos.svg#garmin"/></svg></li>
+        <li><svg class="logo strava" viewBox="0 0 17.074 24" role="img" aria-label="Strava"><use href="../assets/brands/logos.svg#strava"/></svg></li>
+        <li class="word">Intervals.icu</li>
+        <li class="word">TrainingPeaks</li>
+        <li class="files">以及其他任何支持 FIT 的平台</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────────────────────  Three ways  ─────────────────────────── -->
+<section id="ways">
+  <div class="wrap">
+    <h2 class="reveal">使用健康数据的三种方式</h2>
+    <div class="uses three">
+      <article class="use reveal">
+        <h3>导出全部</h3>
+        <p>“健康”的全部数据，一个 zip。体能训练为 FIT 文件，可用于 Garmin、Strava 等平台，其余为表格。可留作备份，也可用来迁移到新账户。</p>
+        <p class="more"><a href="back-up-apple-health/">备份或迁移苹果健康 &rsaquo;</a></p>
+      </article>
+      <article class="use reveal" data-delay="1">
+        <h3>自动更新文件</h3>
+        <p>一个 JSON 文件，包含最近 1、7 或 30 天的数据，保存在 iCloud 云盘或你选择的文件夹中。你的 AI 或你自己的脚本总能在同一个位置找到它。</p>
+        <p class="more"><a href="apple-health-to-json/">苹果健康导出 JSON &rsaquo;</a></p>
+      </article>
+      <article class="use reveal" data-delay="2">
+        <h3>问你的 AI</h3>
+        <p>选一个问题，或自己写。HET 会把它和你的睡眠、心率、步数、体能训练放进一个文件，随时可以发送给你使用的 AI App。</p>
+        <p class="more"><a href="ask-ai-about-apple-health/">用 AI 分析健康数据 &rsaquo;</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  The zip  ───────────────────────────────
+     The names in the tree are the app's own: the folder names come from its
+     catalogue of Health data, the file names from its namer. Dates are
+     examples. -->
+<section id="zip" class="zip-section">
+  <div class="wrap">
+    <div class="split">
+      <div class="split-lead">
+        <h2 class="reveal">一个 zip，三样东西</h2>
+        <p class="intro reveal" data-delay="1">在 Mac、PC 或“文件”App 中解压，就和普通文件夹一样。里面的任何内容都不需要 HET 就能打开。</p>
+        <dl class="cases reveal" data-delay="2">
+          <div>
+            <dt><code>README.txt</code></dt>
+            <dd>介绍这次导出包含什么，以及接下来可以把体能训练带到哪里。</dd>
+          </div>
+          <div>
+            <dt><code>Workouts/</code></dt>
+            <dd>每次体能训练一个 FIT 文件，包含路线和心率。Garmin Connect、Strava、Intervals.icu 和 TrainingPeaks 都能导入 FIT 格式。</dd>
+          </div>
+          <div>
+            <dt><code>Health Data/</code></dt>
+            <dd>每种数据一个文件夹，都是普通的 CSV 文件，任何表格软件都能打开。心率等记录较多的数据会按月拆分。每个文件夹中都有一个 <code>readme.txt</code>，解释每一列的含义；<code>manifest.json</code> 则列出全部内容。</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="zipview reveal" data-delay="1" role="group"
+           aria-label="导出内容的结构：README.txt、存放 FIT 文件的 Workouts 文件夹，以及 Health Data 文件夹，其中每种数据一个文件夹。">
+        <div class="zip-head"><span class="zip" aria-hidden="true"></span>HET Export 2026-11-08.zip</div>
+        <ul class="tree" role="list">
+          <li class="file"><span class="name">README.txt</span></li>
+          <li class="dir lit"><span class="name">Workouts</span>
+            <ul role="list">
+              <li class="file fit"><span class="name">2026-10-09_0712_running.fit</span></li>
+              <li class="file fit"><span class="name">2026-10-11_0830_cycling.fit</span></li>
+              <li class="file fit"><span class="name">2026-10-12_1815_swimming.fit</span></li>
+              <li class="more">每次体能训练一个文件</li>
+            </ul>
+          </li>
+          <li class="dir lit"><span class="name">Health Data</span>
+            <ul role="list">
+              <li class="file json"><span class="name">manifest.json</span></li>
+              <li class="dir"><span class="name">Heart Rate</span>
+                <ul role="list">
+                  <li class="file csv"><span class="name">heart_rate_2026-09.csv</span></li>
+                  <li class="file csv"><span class="name">heart_rate_2026-10.csv</span></li>
+                  <li class="file"><span class="name">readme.txt</span></li>
+                </ul>
+              </li>
+            </ul>
+            <ul class="kinds" role="list">
+              <li class="dir"><span class="name">Heart Rate Variability</span></li>
+              <li class="dir"><span class="name">Resting Heart Rate</span></li>
+              <li class="dir"><span class="name">Sleep</span></li>
+              <li class="dir"><span class="name">Steps</span></li>
+              <li class="dir"><span class="name">Weight</span></li>
+              <li class="dir"><span class="name">Blood Pressure</span></li>
+              <li class="dir"><span class="name">VO2 Max</span></li>
+              <li class="dir"><span class="name">Respiratory Rate</span></li>
+              <li class="dir"><span class="name">Oxygen Saturation</span></li>
+              <li class="dir"><span class="name">Hydration Log</span></li>
+              <li class="dir"><span class="name">Workout Routes</span></li>
+              <li class="dir"><span class="name">Workouts Summary</span></li>
+              <li class="more wide">你的其他每种数据也各有一个文件夹</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  The flow  ─────────────────────────────
+     A real sequence, so it is numbered. The track behind the numbers fills
+     once, left to right, when the row is reached: the page's one moment. -->
+<section id="how" class="flow-section">
+  <div class="wrap wide">
+    <h2 class="reveal">完整导出，只需四步</h2>
+    <p class="intro reveal" data-delay="1">唯一重要的选择在最开始：iOS 询问要共享多长时间的历史数据时，请选择“所有已记录的数据”。</p>
+
+    <ol class="flow reveal" role="list">
+      <li class="stage">
+        <div class="visual">
+          <figure class="device sm">
+            <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/zh-Hans/export.webp" width="1020" height="2216"
+                 alt="“导出全部”页面，显示体能训练数量、天数和数据种类，以及“导出”按钮。"></div>
+          </figure>
+        </div>
+        <div class="stage-text">
+          <span class="n">1</span>
+          <h3>允许 HET 读取“健康”</h3>
+          <p>允许访问，并在询问时选择“所有已记录的数据”。HET 会统计“健康”中的内容，在导出之前先显示给你看。</p>
+        </div>
+      </li>
+
+      <li class="stage">
+        <div class="visual">
+          <figure class="device sm">
+            <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/zh-Hans/share.webp" width="1020" height="2216"
+                 alt="iOS 共享表单，可分享已完成的 HET Export zip，选项中有“保存到‘文件’”。"></div>
+          </figure>
+        </div>
+        <div class="stage-text">
+          <span class="n">2</span>
+          <h3>导出，然后共享 zip</h3>
+          <p>点按“导出”，处理过程中请保持 HET 打开。完成后，将 zip 保存到“文件”，隔空投送到 Mac，或发送到你平时存放文件的地方。</p>
+        </div>
+      </li>
+
+      <li class="stage">
+        <div class="visual">
+          <figure class="device sm">
+            <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/files-zip.jpg" width="1020" height="2216"
+                 alt="“文件”App 中解压后的导出内容：Health Data 文件夹、README 和 Workouts 文件夹。"></div>
+          </figure>
+        </div>
+        <div class="stage-text">
+          <span class="n">3</span>
+          <h3>解压</h3>
+          <p>一个 README、一个体能训练文件夹，以及一个存放其他所有数据的文件夹。用“文件”、Numbers 表格或 Excel 都能打开。</p>
+        </div>
+      </li>
+
+      <li class="stage">
+        <div class="visual">
+          <div class="browser" role="img" aria-label="电脑浏览器中的上传页面：Workouts 文件夹中的三个 FIT 文件，将上传到 Garmin Connect、Strava、Intervals.icu 或 TrainingPeaks。">
+            <div class="browser-bar"><i></i><i></i><i></i><span>上传活动</span></div>
+            <div class="browser-body">
+              <div class="drop">
+                <div class="drop-title">来自 Workouts/</div>
+                <div class="src"><span class="file-tile">FIT</span><span>2026-10-09_0712_running.fit</span></div>
+                <div class="src"><span class="file-tile">FIT</span><span>2026-10-11_0830_cycling.fit</span></div>
+                <div class="src"><span class="file-tile">FIT</span><span>2026-10-12_1815_swimming.fit</span></div>
+              </div>
+              <div class="dest"><span>Garmin Connect</span><span>Strava</span><span>Intervals.icu</span><span>TrainingPeaks</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-text">
+          <span class="n">4</span>
+          <h3>上传体能训练，或全部留存</h3>
+          <p>将 <strong>Workouts</strong> 中的文件上传到你要换去的平台。或者把整个 zip 存放在安全的地方，作为“健康”历史数据的完整副本。</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  A closer look  ──────────────────────── -->
+<section class="closer">
+  <div class="wrap">
+    <h2 class="reveal">HET 的使用过程</h2>
+
+    <!-- On a wide screen with scripting on, one phone stays put while the
+         words scroll past it, and its screen follows the words. Without the
+         script, or on a phone, each step keeps its own framed capture. -->
+    <div class="story">
+    <div class="story-steps">
+
+    <div class="band reveal">
+      <figure class="device">
+        <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/zh-Hans/home.webp" width="1020" height="2216"
+             alt="Health Export Tool 的首页，有三张卡片：“导出全部”“自动更新文件”和“向 AI 询问健康数据”。"></div>
+      </figure>
+      <div class="band-text">
+        <h3>从你想做的事开始</h3>
+        <p>三个选项，轻点一下就能进入。换新手机或新账户有单独的页面，列出具体步骤。</p>
+      </div>
+    </div>
+
+    <div class="band flip reveal">
+      <figure class="device">
+        <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/zh-Hans/ask.webp" width="1020" height="2216"
+             alt="“问你的 AI”页面：一个关于睡眠的问题，可选择 1、7 或 30 天，以及发送或拷贝文件的按钮。"></div>
+      </figure>
+      <div class="band-text">
+        <h3>问题和数据，放在一起</h3>
+        <p>选择要包含多少天，想看的话可以先查看文件，然后发送。文件中绝不包含你的姓名、出生日期、设备名称和去过的地方。经期、性健康与心理健康、用药和饮酒记录，除非你打开，否则不会包含在内。</p>
+      </div>
+    </div>
+
+    <div class="band reveal">
+      <figure class="device">
+        <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/zh-Hans/sync.webp" width="1020" height="2216"
+             alt="“自动更新文件”页面：上次更新时间、“立即更新”按钮，以及 1、7 或 30 天的选项。"></div>
+      </figure>
+      <div class="band-text">
+        <h3>自己保持最新的文件</h3>
+        <p>打开 App 时，HET 会替换这个文件；iOS 允许时，也会在后台替换。新的一天加入后，较早的日子会移除。</p>
+      </div>
+    </div>
+
+    <div class="band flip reveal">
+      <figure class="device">
+        <div class="screen"><img loading="lazy" decoding="async" src="../screenshots/zh-Hans/done.webp" width="1020" height="2216"
+             alt="已完成的导出：573 项体能训练、20 种数据和一个 13.9 MB 的 zip，并附有上传到 Garmin Connect、Intervals.icu、Strava 和 TrainingPeaks 的说明。"></div>
+      </figure>
+      <div class="band-text">
+        <h3>zip 已就绪，接下来放到哪里</h3>
+        <p>保存到“文件”，隔空投送，或发送到任何地方。HET 会告诉你各个训练平台的上传页面在哪里。</p>
+      </div>
+    </div>
+    </div>
+    <div class="story-stage" aria-hidden="true">
+      <figure class="device">
+        <div class="screen"><img alt="" width="1020" height="2216"><img alt="" width="1020" height="2216"></div>
+      </figure>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  Two uses  ───────────────────────────── -->
+<section id="uses">
+  <div class="wrap">
+    <h2 class="reveal">带走全部数据的两个理由</h2>
+    <p class="intro reveal" data-delay="1">一次导出，两种用途都能满足。体能训练可以直接上传，其他数据也没有丢弃任何内容。</p>
+
+    <div class="uses">
+      <article class="use reveal">
+        <p class="kicker">更换平台</p>
+        <h3>把体能训练带到另一个训练 App</h3>
+        <p>“健康”中的每次体能训练，不管是哪款手表或 App 记录的，都会成为一个带有路线和心率的 FIT 文件。批量上传 <code>Workouts</code> 文件夹，历史记录就到了新平台。</p>
+        <div class="tiles" aria-label="支持导入 FIT 文件的平台">
+          <span><svg viewBox="0 0 24 6.508" aria-hidden="true"><use href="../assets/brands/logos.svg#garmin"/></svg> Connect</span>
+          <span class="strava"><svg viewBox="0 0 17.074 24" aria-hidden="true"><use href="../assets/brands/logos.svg#strava"/></svg> Strava</span>
+          <span>Intervals.icu</span>
+          <span>TrainingPeaks</span>
+        </div>
+        <p class="more"><a href="../support/#upload">如何上传 &rsaquo;</a></p>
+      </article>
+
+      <article class="use reveal" data-delay="1">
+        <p class="kicker">备份和迁移</p>
+        <h3>备份苹果健康，或迁移到新账户</h3>
+        <p>每一行都保留“健康”自己的记录 ID、记录数据的 App 和设备，以及“健康”随之保存的其他所有信息。时间均为 UTC，每一列都注明单位。恢复所需的一切都在导出文件中。</p>
+        <ul class="plain" role="list">
+          <li>“健康”中的每一种数据，不只是体能训练。</li>
+          <li>普通文件，没有 HET 也能打开，今天如此，多年以后也一样。</li>
+        </ul>
+        <p class="more"><a href="back-up-apple-health/">如何备份或迁移 &rsaquo;</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  Honest limits  ──────────────────────── -->
+<section class="limits-section">
+  <div class="wrap">
+    <h2 class="reveal">有哪些事不会做，为什么</h2>
+    <p class="intro reveal" data-delay="1">有些是 Apple 的规定，有些是我们有意的选择。开始之前值得了解一下。</p>
+    <ul class="limits reveal" data-delay="2" role="list">
+      <li><h3>写入“健康”</h3>
+        <p>HET 只读取数据，从不请求写入权限，因此无法更改、添加或删除“健康”中的任何数据。</p></li>
+      <li><h3>读取临床健康记录</h3>
+        <p>HET 不会碰医院和诊所的记录，也从不请求访问“健康记录”。</p></li>
+      <li><h3>导出你没有共享的历史数据</h3>
+        <p>iOS 会询问要共享多长时间的历史数据。如果选择<strong>过去30天</strong>，就只能导出 30 天。请选择<strong>所有已记录的数据</strong>。</p></li>
+      <li><h3>不逐次询问就读取处方</h3>
+        <p>对于视力处方和用药，Apple 通过自己的选择界面逐项共享。HET 只读取你在那里选中的内容。</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  Privacy + price  ────────────────────── -->
+<section class="pair">
+  <div class="wrap">
+    <div class="pair-grid">
+      <div class="panel reveal">
+        <h2>文件只会去往你选择的地方</h2>
+        <p class="intro">无需账户，没有服务器。HET 读取“健康”，在你的 iPhone 上生成文件，去向由你决定。它没有连接任何 AI 服务。文件交给 AI App 或存储服务之后，适用该公司自己的隐私政策。</p>
+        <dl class="facts">
+          <div><dt>0</dt><dd>个需要注册的账户</dd></div>
+          <div><dt>0</dt><dd>个分析工具或跟踪器</dd></div>
+          <div><dt>0</dt><dd>处对健康数据的改动</dd></div>
+        </dl>
+        <p class="more"><a href="../privacy/">阅读隐私政策 &rsaquo;</a></p>
+      </div>
+
+      <div class="panel price reveal" data-delay="1" id="price">
+        <h2>先免费试用，再一次性付费</h2>
+        <p class="intro">免费：完整导出最多 <strong>25 项体能训练</strong>和 <strong>7 天</strong>的健康数据，你可以先检查结果。一次性支付 ¥68（或 App Store 以你当地货币显示的价格），即可解锁无限制导出、自动更新的文件，以及向 AI 提问。</p>
+        <ul class="plain" role="list">
+          <li>如果你在 2.0 之前已购买解锁，所有新功能都已包含。</li>
+          <li>免费额度不会重置。它保存在 iPhone 的钥匙串中，删除并重新安装 HET 也不会改变。</li>
+          <li>再次导出以前导出过的内容，不会重复计算。</li>
+          <li>用你的 Apple 账户付费一次。不会续费，也无需取消。</li>
+        </ul>
+        <a class="store" href="https://apps.apple.com/app/id6832320729">
+          <img src="../assets/brands/app-store-badge.svg" alt="从 App Store 下载" width="150" height="50"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────  FAQ  ────────────────────────────────── -->
+<section>
+  <div class="wrap narrow">
+    <h2 class="reveal faq-title">开始之前</h2>
+
+    <details class="faq reveal"><summary>HET 会更改“健康”中的数据吗？</summary>
+      <p>不会。它只读取数据，从不请求写入权限，因此无法更改、添加或删除“健康”中的任何内容。</p></details>
+
+    <details class="faq reveal"><summary>支持哪些 AI App？</summary>
+      <p>任何能接收文件或长消息的 App 都可以。HET 会打开 iOS 共享表单，由你选择 App。如果没有你要的 App，可以先存储文件再添加为附件，或使用<strong>拷贝</strong>，然后粘贴。具体步骤见 <a href="ask-ai-about-apple-health/">AI 指南</a>。</p></details>
+
+    <details class="faq reveal"><summary>HET 会把我的健康数据发送给 AI 吗？</summary>
+      <p>不会自行发送。HET 里没有 AI，也没有服务器。它只生成文件，由你发送给自己选择的 App。AI 不是医生，如有担忧，请咨询医生。</p></details>
+
+    <details class="faq reveal"><summary>文件夹中的文件多久更新一次？</summary>
+      <p>每次打开 HET 时都会更新；iOS 允许时，也会在后台更新。具体时间由 iOS 决定，而且 iPhone 锁定时无法读取“健康”。</p></details>
+
+    <details class="faq reveal"><summary>为什么我只能导出 30 天的数据？</summary>
+      <p>HET 第一次请求读取“健康”时，iOS 提供了<strong>过去30天</strong>和<strong>所有已记录的数据</strong>两个选项，当时选的是“过去30天”。请在<strong>设置 &rsaquo; App &rsaquo; 健康 &rsaquo; 数据访问与设备 &rsaquo; HET</strong> 中更改，然后重新导出。详情请看<a href="../support/">支持页面</a>。</p></details>
+
+    <details class="faq reveal"><summary>导出内容具体包括什么？</summary>
+      <p>Apple 允许 App 从“健康”读取的全部数据：iOS 27 提供的 206 种数据，临床健康记录除外。体能训练以 FIT 文件存放在 <code>Workouts</code> 中，包含路线和心率。其他数据以 CSV 文件存放在 <code>Health Data</code> 中，每种一个文件夹，并附有说明每一列含义的 readme。</p></details>
+
+    <details class="faq reveal"><summary>体能训练可以上传到哪里？</summary>
+      <p>任何支持导入 FIT 文件的平台，包括 Garmin Connect、Strava、Intervals.icu 和 TrainingPeaks。各平台都有自己的上传页面，位置请看<a href="../support/#upload">支持页面</a>。</p></details>
+
+    <details class="faq reveal"><summary>可以用这份备份恢复数据吗？</summary>
+      <p>可以。在同一个或新的 Apple 账户上，用 <a href="https://hit.enalmar.uk/zh-Hans/">Health Import Tool</a> 打开 zip，它会把体能训练和健康数据写回“健康”。每一行都带有“健康”自己的记录 ID，所以恢复到原来的账户时，不会重复写入任何内容。这些文件始终是普通文件，不用这两款 App 也能查看。</p></details>
+
+    <details class="faq reveal"><summary>zip 会发到哪里？</summary>
+      <p>只会去往你发送的地方。HET 先把它写入手机上自己的临时存储空间，再交给共享表单。下次导出或打开 App 时，HET 会删除自己的副本，iOS 也可能更早清除。</p></details>
+
+    <details class="faq reveal"><summary>没有 HET 也能打开健康数据吗？</summary>
+      <p>可以。它们是普通的 CSV 文件，Numbers 表格、Excel 和 Google 表格都能打开。所有时间均为 UTC，每一列的标题都注明单位。</p></details>
+
+    <details class="faq reveal"><summary>可以退款吗？</summary>
+      <p>购买由 Apple 处理，退款也是如此。请前往 <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a> 按 Apple 的流程申请。提供免费额度，就是为了让你先看看自己数据的导出效果。</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Health Export Tool</span>
+      <span class="spacer"></span>
+      <a href="../privacy/">隐私</a>
+      <a href="../support/">支持</a>
+      <a href="ask-ai-about-apple-health/">用 AI 分析苹果健康数据</a>
+      <a href="apple-health-to-json/">苹果健康导出 JSON</a>
+      <a href="export-apple-health-to-csv/">苹果健康导出 CSV</a>
+      <a href="apple-health-to-garmin-strava/">苹果健康导出到 Garmin 或 Strava</a>
+      <a href="back-up-apple-health/">备份苹果健康</a>
+      <a href="https://enalmar.uk/">en·al·mar 的更多 App</a>
+      <a href="#zip">zip 里有什么</a>
+    </div>
+    <!-- i18n:langs --><div class="row langs"><a href="../" lang="en" hreflang="en">English</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><span lang="zh-Hans" aria-current="true">简体中文</span><a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></div><!-- /i18n:langs -->
+    <p class="legal">Apple、Apple Health、Apple Watch、iPhone 和 App Store 是 Apple Inc. 的商标。Garmin、Garmin Connect、Strava、Intervals.icu 和 TrainingPeaks 是其各自所有者的商标。本 App 与上述公司均无关联，也未获得其认可。</p>
+  </div>
+</footer>
+
+<script>
+// Sections lift into place as they are reached. Everything here is decoration:
+// the page is complete and readable with scripting off, and the observer is
+// skipped entirely for anyone who has asked for reduced motion.
+(function () {
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (calm.matches || !('IntersectionObserver' in window)) return;
+
+  // Opt into hiding only now that we know the observer exists and will run.
+  // The page must read correctly with this script never executing at all.
+  document.documentElement.classList.add('js-reveal');
+
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      seen.unobserve(entry.target);   // once each; this is not a loop
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(function (el) { seen.observe(el); });
+
+  // Dead-man's switch, so a section can never be left invisible: if anything
+  // well inside the viewport is still hidden, the observer is not working.
+  var ticks = 0;
+  var audit = setInterval(function () {
+    var stuck = Array.prototype.some.call(
+      document.querySelectorAll('.reveal:not(.in)'),
+      function (el) {
+        var box = el.getBoundingClientRect();
+        return box.bottom > 0 && box.top < window.innerHeight * 0.5;
+      });
+    if (stuck) {
+      document.documentElement.classList.remove('js-reveal');
+      clearInterval(audit);
+    }
+    if (++ticks > 15) { clearInterval(audit); }
+  }, 900);
+})();
+
+// The pinned phone in "What happens inside HET". Each step already carries its
+// own capture; this only borrows the active one's src, so nothing is lost if
+// it never runs. The step nearest the middle of the screen is the active one.
+// A new capture fades in on top of the old, which stays fully opaque beneath
+// it until the fade is over, so a swap never dips to black.
+(function () {
+  var story = document.querySelector('.story');
+  var wide = window.matchMedia('(min-width: 900px)');
+  if (!story) return;
+  var layers = story.querySelectorAll('.story-stage img');
+  var steps = Array.prototype.slice.call(story.querySelectorAll('.story-steps .band'));
+  var front = 0, current = null, queued = false, settle;
+
+  function show(step) {
+    if (step === current) return;
+    current = step;
+    steps.forEach(function (s) { s.classList.toggle('active', s === step); });
+    var idx = 1 - front, next = layers[idx], prev = layers[front];
+    // Only the latest request may swap, and only once: a cached image can
+    // report complete and still fire its load event afterwards.
+    function reveal() {
+      next.onload = null;
+      if (current !== step) return;
+      clearTimeout(settle);
+      prev.classList.remove('top'); next.classList.add('top', 'on'); front = idx;
+      settle = setTimeout(function () { prev.classList.remove('on'); }, 260);
+    }
+    next.classList.remove('on', 'top');
+    next.onload = reveal;
+    next.src = step.querySelector('.screen img').getAttribute('src');
+    if (next.complete && next.naturalWidth) reveal();
+  }
+
+  function pick() {
+    queued = false;
+    var mid = window.innerHeight / 2, best = steps[0], gap = Infinity;
+    steps.forEach(function (s) {
+      var r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < gap) { gap = d; best = s; }
+    });
+    show(best);
+  }
+  function onScroll() { if (!queued) { queued = true; requestAnimationFrame(pick); } }
+
+  function mode() {
+    var on = wide.matches;
+    story.classList.toggle('story-on', on);
+    window[on ? 'addEventListener' : 'removeEventListener']('scroll', onScroll, { passive: true });
+    if (on) pick();
+  }
+  wide.addEventListener('change', mode);
+  mode();
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e138a4d67e66457a89bc457fbd894b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AppleヘルスケアのデータをJSONに書き出して自動更新する方法</title>
+<meta name="description" content="iPhoneのヘルスケアの直近1日、7日、30日分を、iCloud Driveなど好きなフォルダにJSONで保存して自動更新。AIツール、スクリプト、ダッシュボードで使えます。">
+<link rel="canonical" href="https://het.enalmar.uk/ja/apple-health-to-json/">
+<!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://het.enalmar.uk/apple-health-to-json/">
+<link rel="alternate" hreflang="ja" href="https://het.enalmar.uk/ja/apple-health-to-json/">
+<link rel="alternate" hreflang="zh-Hans" href="https://het.enalmar.uk/zh-Hans/apple-health-to-json/">
+<link rel="alternate" hreflang="zh-Hant" href="https://het.enalmar.uk/zh-Hant/apple-health-to-json/">
+<link rel="alternate" hreflang="x-default" href="https://het.enalmar.uk/apple-health-to-json/">
+<!-- /i18n:head -->
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Health Export Tool">
+<meta property="og:url" content="https://het.enalmar.uk/ja/apple-health-to-json/">
+<meta property="og:title" content="AppleヘルスケアのデータをJSONに書き出して自動更新する方法">
+<meta property="og:description" content="iPhoneのヘルスケアの直近1日、7日、30日分を、iCloud Driveなど好きなフォルダにJSONで保存して自動更新。AIツール、スクリプト、ダッシュボードで使えます。">
+<meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AppleヘルスケアのデータをJSONに書き出して自動更新する方法", "description": "iPhoneのヘルスケアの直近1日、7日、30日分を、iCloud Driveなど好きなフォルダにJSONで保存して自動更新。AIツール、スクリプト、ダッシュボードで使えます。", "datePublished": "DATE", "dateModified": "DATE", "mainEntityOfPage": "https://het.enalmar.uk/ja/apple-health-to-json/", "image": "https://het.enalmar.uk/assets/og.png", "author": {"@type": "Organization", "name": "Enalmar", "url": "https://enalmar.uk/"}, "about": {"@type": "SoftwareApplication", "name": "Health Export Tool", "url": "https://het.enalmar.uk/"}, "inLanguage": "ja"}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../" style="color:inherit">
+        <img src="../../assets/icon-1024.png" alt="" width="36" height="36">
+        <span>HET</span>
+      </a>
+      <nav><a href="../">ホーム</a><a href="../../privacy/">プライバシー</a></nav>
+    </div>
+  </div>
+</header>
+
+<section class="prose">
+  <div class="wrap narrow">
+    <p class="eyebrow">ガイド</p>
+    <h1 style="font-size:clamp(28px,4.4vw,40px);font-weight:700">AppleヘルスケアのデータをJSONに書き出して自動更新する方法</h1>
+    <p class="lead">ヘルスケアにはJSONで書き出す機能がありません。Health Export Toolなら、iPhoneでJSONファイルを作り、選んだフォルダで自動更新できます。</p>
+<h2>設定する</h2>
+<ol><li><a href="../">Health Export Tool</a>を開き、<strong>ファイルを自動更新</strong>をタップします。</li><li><strong>フォルダを選ぶ</strong>をタップし、iCloud Driveか「このiPhone内」のフォルダを選びます。</li><li>1日、7日、30日のいずれかを選びます。</li></ol>
+<p>ファイル名は<code>HET Health.json</code>です。更新のたびに置き換えられるので、名前と場所は変わりません。iCloud Driveに保存すれば、MacやPCでも使えます。</p>
+<h2>1日分のデータの例</h2>
+<pre><code>{&quot;date&quot;: &quot;2026-12-31&quot;,
+ &quot;sleep&quot;: {&quot;asleep_minutes&quot;: 432,
+           &quot;deep_minutes&quot;: 84,
+           &quot;rem_minutes&quot;: 110},
+ &quot;steps&quot;: 8828,
+ &quot;heart_rate&quot;: {&quot;average&quot;: 89.4, &quot;min&quot;: 43, &quot;max&quot;: 159},
+ &quot;resting_heart_rate&quot;: 49}</code></pre>
+<p>これは1日分の一部です。ファイルには、お持ちのすべての種類のデータと、ワークアウト、症状が同じ形で入ります。1日または7日を選んだ場合は、1時間ごとの心拍数と歩数も入ります。</p>
+<h2>更新のタイミング</h2>
+<p>HETを開くたびに、またiOSが許可したときにバックグラウンドで更新されます。タイミングはiOSが決め、iPhoneがロックされている間はヘルスケアを読み取れません。決まった時刻の更新は期待しないでください。</p>
+<h2>使いみち</h2>
+<ul><li>同期したフォルダから、パソコンのAIツールに直近のデータを読み込ませる。</li><li>スクリプトで、毎日のデータを自分のデータベースに追加する。</li><li>自宅のダッシュボードに表示する。</li></ul>
+<h2>すべての履歴が必要な場合</h2>
+<p>JSONファイルは直近のデータ用です。すべてのデータが必要なら、全体のエクスポートを使います。<a href="../export-apple-health-to-csv/">健康データはCSVファイル</a>、<a href="../apple-health-to-garmin-strava/">ワークアウトはFITファイル</a>になります。</p>
+<h2>Health Export Toolを入手</h2>
+<p>ワークアウト25件と7日分の健康データまで、無料でエクスポートできます。1,500円を1回支払うと、無制限のエクスポート、ファイルの自動更新、AIへの質問が使えます。サブスクリプションではありません。<a href="https://apps.apple.com/app/id6832320729">App Storeからダウンロード</a>するか、<a href="../">使い方を見る</a>。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Health Export Tool</span>
+      <span class="spacer"></span>
+      <a href="../">ホーム</a>
+      <a href="../ask-ai-about-apple-health/">ヘルスケアのデータをAIに質問</a>
+      <a href="../apple-health-to-json/">ヘルスケアをJSONに</a>
+      <a href="../export-apple-health-to-csv/">ヘルスケアをCSVに</a>
+      <a href="../apple-health-to-garmin-strava/">ヘルスケアからGarmin・Stravaへ</a>
+      <a href="../back-up-apple-health/">ヘルスケアのバックアップ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="../../support/">サポート</a>
+    </div>
+    <!-- i18n:langs --><div class="row langs"><a href="../../apple-health-to-json/" lang="en" hreflang="en">English</a><span lang="ja" aria-current="true">日本語</span><a href="../../zh-Hans/apple-health-to-json/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../../zh-Hant/apple-health-to-json/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></div><!-- /i18n:langs -->
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e138a4d67e66457a89bc457fbd894b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

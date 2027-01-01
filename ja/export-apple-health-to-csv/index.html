@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPhoneのヘルスケアデータをCSVで書き出す方法（Excel対応）</title>
+<meta name="description" content="Appleのヘルスケアの書き出しはXML形式で、表計算ソフトでは扱いにくいもの。心拍数、睡眠、歩数、体重などすべてのデータを、iPhoneからCSVで書き出せます。">
+<link rel="canonical" href="https://het.enalmar.uk/ja/export-apple-health-to-csv/">
+<!-- i18n:head -->
+<link rel="alternate" hreflang="en" href="https://het.enalmar.uk/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="ja" href="https://het.enalmar.uk/ja/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="zh-Hans" href="https://het.enalmar.uk/zh-Hans/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="zh-Hant" href="https://het.enalmar.uk/zh-Hant/export-apple-health-to-csv/">
+<link rel="alternate" hreflang="x-default" href="https://het.enalmar.uk/export-apple-health-to-csv/">
+<!-- /i18n:head -->
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Health Export Tool">
+<meta property="og:url" content="https://het.enalmar.uk/ja/export-apple-health-to-csv/">
+<meta property="og:title" content="iPhoneのヘルスケアデータをCSVで書き出す方法（Excel対応）">
+<meta property="og:description" content="Appleのヘルスケアの書き出しはXML形式で、表計算ソフトでは扱いにくいもの。心拍数、睡眠、歩数、体重などすべてのデータを、iPhoneからCSVで書き出せます。">
+<meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "iPhoneのヘルスケアデータをCSVで書き出す方法（Excel対応）", "description": "Appleのヘルスケアの書き出しはXML形式で、表計算ソフトでは扱いにくいもの。心拍数、睡眠、歩数、体重などすべてのデータを、iPhoneからCSVで書き出せます。", "datePublished": "2026-12-22", "dateModified": "DATE", "mainEntityOfPage": "https://het.enalmar.uk/ja/export-apple-health-to-csv/", "image": "https://het.enalmar.uk/assets/og.png", "author": {"@type": "Organization", "name": "Enalmar", "url": "https://enalmar.uk/"}, "about": {"@type": "SoftwareApplication", "name": "Health Export Tool", "url": "https://het.enalmar.uk/"}, "inLanguage": "ja"}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../" style="color:inherit">
+        <img src="../../assets/icon-1024.png" alt="" width="36" height="36">
+        <span>HET</span>
+      </a>
+      <nav><a href="../">ホーム</a><a href="../../privacy/">プライバシー</a></nav>
+    </div>
+  </div>
+</header>
+
+<section class="prose">
+  <div class="wrap narrow">
+    <p class="eyebrow">ガイド</p>
+    <h1 style="font-size:clamp(28px,4.4vw,40px);font-weight:700">iPhoneのヘルスケアデータをCSVで書き出す方法（Excel対応）</h1>
+    <p class="lead">ヘルスケアからはすべてのデータを書き出せますが、形式はXMLです。Excel、Numbers、Googleスプレッドシートで開くなら、CSVが向いています。</p>
+<h2>標準の方法：XML</h2>
+<ol><li>iPhoneでヘルスケアアプリを開き、自分の写真またはイニシャルをタップします。</li><li><strong>すべてのヘルスケアデータを書き出す</strong>をタップし、送り先を選びます。</li></ol>
+<p>無料で使え、自分でスクリプトを書くならこの方法が向いています。データは<a href="https://support.apple.com/guide/iphone/share-your-health-data-iph5ede58c3d/ios" rel="noopener">XML形式</a>で、変換しないと表計算ソフトでは読みにくいものです。</p>
+<h2>表計算ソフトで開く方法：CSV</h2>
+<ol><li><a href="../">Health Export Tool</a>を開き、必要な種類のデータを許可します。</li><li>共有する期間をiOSに聞かれたら、<strong>すべての記録済みデータと今後のデータ</strong>を選びます。</li><li><strong>すべてエクスポート</strong>を開いて「エクスポート」を押し、アプリを開いたまま待ちます。終わったら、ZIPを「ファイル」かパソコンに送ります。</li></ol>
+<p>中には、心拍数、心拍変動、睡眠、歩数、体重、血圧、最大酸素摂取量（VO2 max）など、データの種類ごとにフォルダがあります。心拍数のように件数の多いものは月ごとに分かれ、開きやすいサイズになります。各フォルダのreadmeに列の説明があります。</p>
+<h2>分析する前に</h2>
+<ul><li><strong>時刻はUTCです。</strong>時間帯を見る場合は、日本時間などに変換してください。</li><li><strong>単位は列名に書かれています。</strong></li><li><strong>すべての行に、記録したアプリとデバイスが書かれています。</strong>iPhoneとウォッチの両方が歩数を記録している場合は、ソースを1つに絞って合計してください。</li><li><strong>医療機関の記録は含まれません。</strong></li></ul>
+<h2>30日前までしかエクスポートされない場合</h2>
+<p>iOSで、過去30日間だけを共有する設定になっています。「設定 › アプリ › ヘルスケア › データアクセスとデバイス › HET」で変更してから、もう一度エクスポートしてください。</p>
+<h2>Health Export Toolを入手</h2>
+<p>ワークアウト25件と7日分の健康データまで、無料でエクスポートできます。1,500円を1回支払うと、無制限のエクスポート、ファイルの自動更新、AIへの質問が使えます。サブスクリプションではありません。<a href="https://apps.apple.com/app/id6832320729">App Storeからダウンロード</a>するか、<a href="../">使い方を見る</a>。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Health Export Tool</span>
+      <span class="spacer"></span>
+      <a href="../">ホーム</a>
+      <a href="../ask-ai-about-apple-health/">ヘルスケアのデータをAIに質問</a>
+      <a href="../apple-health-to-json/">ヘルスケアをJSONに</a>
+      <a href="../export-apple-health-to-csv/">ヘルスケアをCSVに</a>
+      <a href="../apple-health-to-garmin-strava/">ヘルスケアからGarmin・Stravaへ</a>
+      <a href="../back-up-apple-health/">ヘルスケアのバックアップ</a>
+      <a href="../../privacy/">プライバシー</a>
+      <a href="../../support/">サポート</a>
+    </div>
+    <!-- i18n:langs --><div class="row langs"><a href="../../export-apple-health-to-csv/" lang="en" hreflang="en">English</a><span lang="ja" aria-current="true">日本語</span><a href="../../zh-Hans/export-apple-health-to-csv/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a><a href="../../zh-Hant/export-apple-health-to-csv/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></div><!-- /i18n:langs -->
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e138a4d67e66457a89bc457fbd894b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
