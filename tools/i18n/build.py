@@ -148,13 +148,13 @@ def main():
             for a in ['assets/','screenshots/']: o=re.sub(r'((?:href|src)=")'+re.escape(up)+a,lambda m:m[1]+'../'+up+a,o)
             for a in c['other']: o=re.sub(r'(href=")'+re.escape(up+a),lambda m:m[1]+'../'+up+a,o)
             o=o.replace('screenshots/en/',f'screenshots/{l}/')
-            o=re.sub(r'href="https://(hit|het)\.enalmar\.uk/?"',lambda m:f'href="https://{m[1]}.enalmar.uk/{l+"/" if l in SITES[m[1]]["langs"] else ""}"',o)
+            o=re.sub(r'href="https://(hit|het)\.enalmar\.uk/?([a-z0-9-]*/)?"',lambda m:f'href="https://{m[1]}.enalmar.uk/{l+"/" if l in SITES[m[1]]["langs"] and (m[2] or "") in SITES[m[1]]["pages"] else ""}{m[2] or ""}"',o)
             wr(D+l+'/'+p+'index.html',dress(o,c,p,l))
     sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     for l in ['en']+c['langs']:
         for p in c['pages']:
             u=lambda x:c['host']+('' if x=='en' else x+'/')+p
-            sm+=f'  <url><loc>{u(l)}</loc><lastmod>DATE</lastmod>'+''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{u(x)}"/>' for x in ['en']+c['langs'])+f'<xhtml:link rel="alternate" hreflang="x-default" href="{u("en")}"/></url>\n'
-    for p in c['other']: sm+=f'  <url><loc>{c["host"]}{p}</loc><lastmod>{"2027-01-01" if (p,site)==("privacy/","het") else "2026-11-11" if p=="privacy/" else "DATE"}</lastmod></url>\n'
+            sm+=f'  <url><loc>{u(l)}</loc><lastmod>2027-01-01</lastmod>'+''.join(f'<xhtml:link rel="alternate" hreflang="{x}" href="{u(x)}"/>' for x in ['en']+c['langs'])+f'<xhtml:link rel="alternate" hreflang="x-default" href="{u("en")}"/></url>\n'
+    for p in c['other']: sm+=f'  <url><loc>{c["host"]}{p}</loc><lastmod>{"2027-01-01" if (p,site)==("privacy/","het") else "2026-11-11" if p=="privacy/" else "2027-01-01"}</lastmod></url>\n'
     wr(D+'sitemap.xml',sm+'</urlset>\n'); print('built',site)
 main()

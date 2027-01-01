@@ -65,7 +65,7 @@ header.site{position:sticky;top:0;z-index:var(--z-header);
   border:1px solid var(--line-2);border-radius:999px;background:var(--card);
   font-size:13px;font-weight:600;color:var(--text);white-space:nowrap}
 .soon-mini .dot,.soon .dot{width:7px;height:7px;border-radius:50%;background:var(--signal);flex:none}
-@media(max-width:820px){.bar nav{display:none}.soon-mini,.store-mini{margin-left:auto}}
+@media(max-width:960px){.bar nav{display:none}.soon-mini,.store-mini{margin-left:auto}}
 .store-mini{display:block;border-radius:8px}
 .store-mini img{height:36px;width:auto}
 .store-mini:hover{text-decoration:none}
@@ -439,3 +439,10 @@ footer .langs span{color:var(--text)}
 :lang(ja) h1,:lang(ja) h2,:lang(ja) h3,:lang(zh-Hans) h1,:lang(zh-Hans) h2,:lang(zh-Hans) h3,:lang(zh-Hant) h1,:lang(zh-Hant) h2,:lang(zh-Hant) h3{letter-spacing:0;line-height:1.25;max-width:none}
 :lang(ja) h1,:lang(ja) h2,:lang(ja) h3{word-break:auto-phrase}
 :lang(ja) .hero h1,:lang(zh-Hans) .hero h1,:lang(zh-Hant) .hero h1{font-size:clamp(34px,5vw,60px)}
+
+/* The sister app: icon, one line, two links. */
+.sister-panel{flex-direction:row;align-items:center;gap:clamp(22px,4vw,44px)}
+.sister-panel > img{flex:none;width:88px;height:88px;border-radius:20px}
+.sister-panel h2{max-width:none}
+.sister-links{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:18px;font-size:15px;font-weight:600}
+@media(max-width:620px){.sister-panel{flex-direction:column;align-items:flex-start}.sister-panel > img{width:64px;height:64px;border-radius:15px}}
