@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to export Apple Health to JSON and keep it up to date</title>
+<meta name="description" content="Keep a JSON file with your last 1, 7 or 30 days of Apple Health data in iCloud Drive or any folder, updated from your iPhone. For AI tools, scripts and dashboards.">
+<link rel="canonical" href="https://het.enalmar.uk/apple-health-to-json/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Health Export Tool">
+<meta property="og:url" content="https://het.enalmar.uk/apple-health-to-json/">
+<meta property="og:title" content="How to export Apple Health to JSON and keep it up to date">
+<meta property="og:description" content="Keep a JSON file with your last 1, 7 or 30 days of Apple Health data in iCloud Drive or any folder, updated from your iPhone. For AI tools, scripts and dashboards.">
+<meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to export Apple Health to JSON and keep it up to date", "description": "Keep a JSON file with your last 1, 7 or 30 days of Apple Health data in iCloud Drive or any folder, updated from your iPhone. For AI tools, scripts and dashboards.", "datePublished": "DATE", "dateModified": "DATE", "mainEntityOfPage": "https://het.enalmar.uk/apple-health-to-json/", "image": "https://het.enalmar.uk/assets/og.png", "author": {"@type": "Organization", "name": "Enalmar", "url": "https://enalmar.uk/"}, "about": {"@type": "SoftwareApplication", "name": "Health Export Tool", "url": "https://het.enalmar.uk/"}}</script>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E11">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="../" style="color:inherit">
+        <img src="../assets/icon-1024.png" alt="" width="36" height="36">
+        <span>HET</span>
+      </a>
+      <nav><a href="../">Home</a><a href="../privacy/">Privacy</a></nav>
+    </div>
+  </div>
+</header>
+
+<section class="prose">
+  <div class="wrap narrow">
+    <p class="eyebrow">Guide</p>
+    <h1 style="font-size:clamp(28px,4.4vw,40px);font-weight:700">How to export Apple Health to JSON and keep it up to date</h1>
+    <p class="lead">Apple Health has no JSON export. Health Export Tool writes one on your iPhone and keeps it up to date in a folder you choose.</p>
+<h2>Set it up</h2>
+<ol><li>Open <a href="../">Health Export Tool</a> and tap <strong>Keep a file up to date</strong>.</li><li>Tap <strong>Choose a folder</strong> and pick one in iCloud Drive or On My iPhone.</li><li>Choose 1, 7 or 30 days.</li></ol>
+<p>The file is called <code>HET Health.json</code>. Each update replaces it, so the name and place stay the same. In iCloud Drive it reaches your Mac or PC too.</p>
+<h2>What a day looks like</h2>
+<pre><code>{"date": "2026-12-31",
+ "sleep": {"asleep_minutes": 432,
+           "deep_minutes": 84,
+           "rem_minutes": 110},
+ "steps": 8828,
+ "heart_rate": {"average": 89.4, "min": 43, "max": 159},
+ "resting_heart_rate": 49}</code></pre>
+<p>This is part of one day. The file has the same for every kind of data you have, plus workouts and symptoms. With 1 or 7 days it also has heart rate and steps by the hour.</p>
+<h2>When it updates</h2>
+<p>Each time you open HET, and in the background when iOS allows it. iOS decides when, and Health can't be read while the iPhone is locked, so don't count on an exact time.</p>
+<h2>What you can use it for</h2>
+<ul><li>Letting an AI tool on a computer read the latest days from a synced folder.</li><li>A script that adds each day to your own database.</li><li>A home dashboard.</li></ul>
+<h2>Need the whole history?</h2>
+<p>The JSON file is for recent days. For everything, use the full export: <a href="../export-apple-health-to-csv/">CSV files for health data</a> and <a href="../apple-health-to-garmin-strava/">FIT files for workouts</a>.</p>
+<h2>Get Health Export Tool</h2>
+<p>A full export of up to 25 workouts and 7 days of health data is free. One payment of £9.99 unlocks exports without a limit, the file that stays up to date, and asking your AI. It is not a subscription. <a href="https://apps.apple.com/app/id6832320729">Download it on the App Store</a>, or <a href="../">see how it works</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>Health Export Tool</span>
+      <span class="spacer"></span>
+      <a href="../">Home</a>
+      <a href="../ask-ai-about-apple-health/">Ask AI about Apple Health</a>
+      <a href="../apple-health-to-json/">Apple Health to JSON</a>
+      <a href="../export-apple-health-to-csv/">Apple Health to CSV</a>
+      <a href="../apple-health-to-garmin-strava/">Apple Health to Garmin or Strava</a>
+      <a href="../back-up-apple-health/">Back up Apple Health</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="../support/">Support</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e138a4d67e66457a89bc457fbd894b08"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

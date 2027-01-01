@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Export Apple Health to FIT and CSV files | Health Export Tool</title>
-<meta name="description" content="Everything in Apple Health in one zip, made on your iPhone: workouts as FIT files, all other data as spreadsheets. No account, no server.">
+<title>Export Apple Health data to CSV, JSON, FIT or AI | HET</title>
+<meta name="description" content="Export all of Apple Health to CSV and FIT files, keep a JSON file up to date in iCloud Drive, or ask your AI about your health data. No account, no server.">
 <link rel="canonical" href="https://het.enalmar.uk/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://het.enalmar.uk/">
-<meta property="og:title" content="Health Export Tool: all of Apple Health, in one zip.">
-<meta property="og:description" content="Workouts as FIT files, everything else as spreadsheets, made on your iPhone. No account, no server, and it never writes to Health.">
+<meta property="og:title" content="Health Export Tool: your Apple Health data, where you need it">
+<meta property="og:description" content="Export all of Apple Health to CSV and FIT files, keep a JSON file up to date in iCloud Drive, or ask your AI about your health data. No account, no server.">
 <meta property="og:image" content="https://het.enalmar.uk/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://het.enalmar.uk/assets/og.png">
@@ -26,14 +26,16 @@
  "name": "Health Export Tool",
  "applicationCategory": "HealthApplication",
  "operatingSystem": "iOS 18.0 or later",
- "description": "Exports everything in Apple Health into one zip on the iPhone: every workout as a FIT file, and every other kind of data as CSV files, one folder per kind. Never writes to Health.",
+ "softwareVersion": "2.0",
+ "featureList": ["Export all Apple Health data to CSV", "Export workouts as FIT files", "Keep a JSON file up to date in iCloud Drive or another folder", "Ask an AI app about your health data", "Back up Apple Health or move it to a new Apple account"],
+ "description": "Gets data out of Apple Health in three ways: a full export as one zip of FIT and CSV files, a JSON file with the latest days kept up to date in a folder you choose, and a file with your question and health data for the AI app you use. Never writes to Health.",
  "url": "https://het.enalmar.uk/",
  "installUrl": "https://apps.apple.com/gb/app/health-export-tool/id6832320729",
  "offers": {
   "@type": "Offer",
   "price": "0",
   "priceCurrency": "GBP",
-  "description": "Free to download. The newest 25 workouts and 100 days of health data are free; a single £9.99 in-app purchase, Unlimited exports, removes the limit."
+  "description": "Free to download. An export of 25 workouts and 7 days of health data is free. One £9.99 in-app purchase unlocks exports without a limit, the file that stays up to date, and asking your AI."
  },
  "image": "https://het.enalmar.uk/assets/og.png",
  "publisher": {
@@ -54,8 +56,8 @@
         <span>HET</span>
       </a>
       <nav>
+        <a href="#ways">Three ways</a>
         <a href="#zip">What's in the zip</a>
-        <a href="#how">How it works</a>
         <a href="#price">Price</a>
         <a href="privacy/">Privacy</a>
       </nav>
@@ -70,15 +72,14 @@
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy fade">
-        <h1>All of Apple Health, in one&nbsp;zip.</h1>
-        <p class="lede">Every workout as a FIT file, ready for another training platform. Every
-          other kind of data Health holds as plain spreadsheets. HET makes the zip on your
-          iPhone, and it goes only where you send it.</p>
+        <h1>Your Apple Health&nbsp;data, where you need it.</h1>
+        <p class="lede">Export everything in one zip, keep a file with your latest days up to
+          date, or ask your AI about your health data. HET makes the files on your iPhone, and
+          they go only where you send them.</p>
         <div class="cta-row">
           <a class="store" href="https://apps.apple.com/gb/app/health-export-tool/id6832320729">
             <img src="assets/brands/app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
-          <p class="price-line">Newest 25 workouts and 100 days free.<br>£9.99 once after that.
-            Not a subscription.</p>
+          <p class="price-line">Free: a zip of 25 workouts and 7 days.<br>Everything else is £9.99, once.</p>
         </div>
       </div>
 
@@ -88,8 +89,8 @@
                alt="The Files app showing an unzipped HET export: the Health Data folder, the README and the Workouts folder."></div>
         </figure>
         <figure class="device front">
-          <div class="screen"><img decoding="async" fetchpriority="high" src="screenshots/het-home-dark.jpg" width="1020" height="2217"
-               alt="Health Export Tool's first screen in dark mode, counting the workouts, days of data and kinds of data Health holds, with the Export button."></div>
+          <div class="screen"><img decoding="async" fetchpriority="high" src="screenshots/het2-home-dark.jpg" width="1020" height="2217"
+               alt="Health Export Tool's first screen in dark mode, with three choices: Export everything, Keep a file up to date, and Ask your AI about your health data."></div>
         </figure>
       </div>
     </div>
@@ -106,6 +107,33 @@
     </div>
   </div>
 </div>
+
+<!-- ─────────────────────────────  Three ways  ─────────────────────────── -->
+<section id="ways">
+  <div class="wrap">
+    <h2 class="reveal">Three ways to use your health data.</h2>
+    <div class="uses three">
+      <article class="use reveal">
+        <h3>Export everything</h3>
+        <p>All of Apple Health in one zip. Workouts are FIT files for Garmin, Strava and others.
+          The rest are spreadsheets. Keep it as a backup, or use it to move to a new account.</p>
+        <p class="more"><a href="back-up-apple-health/">Back up or move Apple Health &rsaquo;</a></p>
+      </article>
+      <article class="use reveal" data-delay="1">
+        <h3>Keep a file up to date</h3>
+        <p>One JSON file with your last 1, 7 or 30 days, in iCloud Drive or a folder you choose.
+          Your AI or your own scripts always find it in the same place.</p>
+        <p class="more"><a href="apple-health-to-json/">Apple Health to JSON &rsaquo;</a></p>
+      </article>
+      <article class="use reveal" data-delay="2">
+        <h3>Ask your AI</h3>
+        <p>Pick a question or write your own. HET puts it in one file with your sleep, heart
+          rate, steps and workouts, ready to send to the AI app you use.</p>
+        <p class="more"><a href="ask-ai-about-apple-health/">Ask AI about your health data &rsaquo;</a></p>
+      </article>
+    </div>
+  </div>
+</section>
 
 <!-- ─────────────────────────────  The zip  ───────────────────────────────
      The names in the tree are the app's own: the folder names come from its
@@ -189,7 +217,7 @@
      once, left to right, when the row is reached: the page's one moment. -->
 <section id="how" class="flow-section">
   <div class="wrap wide">
-    <h2 class="reveal">From Apple Health to anywhere, in four steps.</h2>
+    <h2 class="reveal">The full export, in four steps.</h2>
     <p class="intro reveal" data-delay="1">The only choice that matters comes first: when iOS asks
       how much history to share, choose All Recorded Data.</p>
 
@@ -197,8 +225,8 @@
       <li class="stage">
         <div class="visual">
           <figure class="device sm">
-            <div class="screen"><img loading="lazy" decoding="async" src="screenshots/het-home.jpg" width="1020" height="2217"
-                 alt="Health Export Tool's first screen with the counts of workouts, days and kinds of data, and the Export button."></div>
+            <div class="screen"><img loading="lazy" decoding="async" src="screenshots/het2-export.jpg" width="1020" height="2217"
+                 alt="The Export everything page, with the counts of workouts, days and kinds of data, and the Export button."></div>
           </figure>
         </div>
         <div class="stage-text">
@@ -212,7 +240,7 @@
       <li class="stage">
         <div class="visual">
           <figure class="device sm">
-            <div class="screen"><img loading="lazy" decoding="async" src="screenshots/het-share.jpg" width="1020" height="2217"
+            <div class="screen"><img loading="lazy" decoding="async" src="screenshots/het2-share.jpg" width="1020" height="2217"
                  alt="The iOS share sheet offering the finished HET Export zip, with Save to Files among the options."></div>
           </figure>
         </div>
@@ -278,52 +306,45 @@
 
     <div class="band reveal">
       <figure class="device">
-        <div class="screen"><img loading="lazy" decoding="async" src="screenshots/het-included.jpg" width="1020" height="2217"
-             alt="The What's included list on HET's first screen, expanded to show each kind of Health data it found and the dates each one covers."></div>
+        <div class="screen"><img loading="lazy" decoding="async" src="screenshots/het2-home.jpg" width="1020" height="2217"
+             alt="Health Export Tool's first screen with three cards: Export everything, Keep a file up to date, and Ask your AI about your health data."></div>
       </figure>
       <div class="band-text">
-        <h3>It lists what it found, by name</h3>
-        <p>Open <strong>What's included</strong> and every kind of data HET can read from your
-          Health is there: heart rate, sleep, weight, blood pressure, steps and the rest. It
-          covers all 206 kinds iOS 27 offers apps, except clinical health records.</p>
+        <h3>It starts with what you want to do</h3>
+        <p>Three choices, one tap each. Moving to a new phone or account has its own page with the steps.</p>
       </div>
     </div>
 
     <div class="band flip reveal">
       <figure class="device">
-        <div class="screen"><img loading="lazy" decoding="async" src="screenshots/het-exporting.jpg" width="1020" height="2217"
-             alt="An export in progress in Health Export Tool: a progress bar for the kind of data being written, the time left, and a reminder to keep the app open."></div>
+        <div class="screen"><img loading="lazy" decoding="async" src="screenshots/het2-ask.jpg" width="1020" height="2217"
+             alt="The Ask your AI page: a question about sleep, a choice of 1, 7 or 30 days, and buttons to send the file or copy it."></div>
       </figure>
       <div class="band-text">
-        <h3>It builds the zip on your phone</h3>
-        <p>Workouts first, then every other kind of data, month by month. Nothing is uploaded
-          anywhere while it runs. Keep HET open until it finishes: Health cannot be read while
-          the phone is locked.</p>
+        <h3>Your question and your numbers, together</h3>
+        <p>Choose how many days to include, read the file if you like, then send it. Your name, birth date, device names and places are never in it. Cycle, sexual and mental health, medications and alcohol stay out unless you turn them on.</p>
       </div>
     </div>
 
     <div class="band reveal">
       <figure class="device">
-        <div class="screen"><img loading="lazy" decoding="async" src="screenshots/het-overlimit.jpg" width="1020" height="2217"
-             alt="The free allowance sheet in Health Export Tool, saying what is past the free 25 workouts and 100 days, with buttons to unlock or export the free part."></div>
+        <div class="screen"><img loading="lazy" decoding="async" src="screenshots/het2-sync.jpg" width="1020" height="2217"
+             alt="The Keep a file up to date page: last update time, an Update now button, and a choice of 1, 7 or 30 days."></div>
       </figure>
       <div class="band-text">
-        <h3>It tells you before the free part runs out</h3>
-        <p>If an export reaches past the free 25 workouts and 100 days, HET says how much is
-          past it before it starts. Export the free part, newest first, or unlock the rest.
-          Never a surprise at the end.</p>
+        <h3>A file that keeps itself current</h3>
+        <p>HET replaces the file when you open the app, and in the background when iOS allows it. Older days drop out as new ones come in.</p>
       </div>
     </div>
 
     <div class="band flip reveal">
       <figure class="device">
-        <div class="screen"><img loading="lazy" decoding="async" src="screenshots/het-done.jpg" width="1020" height="2217"
-             alt="A finished export in Health Export Tool, ready to share, with directions for uploading the Workouts folder to Garmin Connect, Intervals.icu, Strava and TrainingPeaks."></div>
+        <div class="screen"><img loading="lazy" decoding="async" src="screenshots/het2-done.jpg" width="1020" height="2217"
+             alt="A finished export: 573 workouts, 20 kinds of data and a 13.9 MB zip, with directions for uploading to Garmin Connect, Intervals.icu, Strava and TrainingPeaks."></div>
       </figure>
       <div class="band-text">
-        <h3>Then it hands you the zip</h3>
-        <p>Share it to Files, AirDrop or anywhere the share sheet reaches. If something could
-          not be read, the finished screen lists it rather than leaving it out quietly.</p>
+        <h3>The zip, and where to take&nbsp;it</h3>
+        <p>Save it to Files, AirDrop it or send it anywhere. HET shows where each training platform keeps its upload page.</p>
       </div>
     </div>
     </div>
@@ -360,8 +381,8 @@
       </article>
 
       <article class="use reveal" data-delay="1">
-        <p class="kicker">Changing Apple ID</p>
-        <h3>Keep a complete copy before you switch</h3>
+        <p class="kicker">Backup and migration</p>
+        <h3>Back up Apple Health, or move it to a new account</h3>
         <p>Every row keeps Health's own record ID, the app and device that recorded it, and
           everything else Health stored with it. Times are in UTC, units are named in every
           column. The export keeps everything needed to restore it.</p>
@@ -369,6 +390,7 @@
           <li>Every kind of data your Health holds, not just workouts.</li>
           <li>Plain files you can open without HET, today or years from now.</li>
         </ul>
+        <p class="more"><a href="back-up-apple-health/">How to back up or move &rsaquo;</a></p>
       </article>
     </div>
   </div>
@@ -402,10 +424,10 @@
   <div class="wrap">
     <div class="pair-grid">
       <div class="panel reveal">
-        <h2>Nothing leaves your iPhone until you share it.</h2>
-        <p class="intro">There is no account to make and no server to send anything to. HET
-          reads Health, writes the zip on your phone, and hands it to you. The only thing it
-          ever asks the network is Apple's App Store, about the one-off unlock.</p>
+        <h2>Your files go only where you choose.</h2>
+        <p class="intro">There is no account and no server. HET reads Health, writes files on your
+          iPhone, and you decide where they go. It is not connected to any AI service. Once a file
+          is with an AI app or a storage service, that company's own privacy policy applies.</p>
         <dl class="facts">
           <div><dt>0</dt><dd>accounts to create</dd></div>
           <div><dt>0</dt><dd>analytics or trackers</dd></div>
@@ -416,11 +438,12 @@
 
       <div class="panel price reveal" data-delay="1" id="price">
         <h2>Try it free. Then pay once.</h2>
-        <p class="intro">Your newest <strong>25 workouts</strong> and <strong>100 days</strong>
-          of health data are free: enough to try it on your own data and check the result
-          before deciding. After that, <strong>Unlimited exports</strong> is a single purchase,
-          £9.99 (US$9.99), or what the App Store shows in your currency.</p>
+        <p class="intro">Free: a full export of up to <strong>25 workouts</strong> and
+          <strong>7 days</strong> of health data, so you can check the result first. One payment of
+          £9.99 (US$9.99), or what the App Store shows in your currency, unlocks exports without a
+          limit, the file that stays up to date, and asking your AI.</p>
         <ul class="plain" role="list">
+          <li>If you bought the unlock before 2.0, everything new is included.</li>
           <li>The free allowance never resets. It is kept in your iPhone's Keychain, so
             deleting and reinstalling HET does not change it.</li>
           <li>Exporting something you have exported before never counts twice.</li>
@@ -443,10 +466,23 @@
       <p>No. It only reads. It never asks for permission to write, so nothing in Health can
         be changed, added or deleted by it.</p></details>
 
+    <details class="faq reveal"><summary>Which AI apps does it work with?</summary>
+      <p>Any app that accepts a file or a long message. HET opens the iOS share sheet and you pick
+        the app. If it isn't there, save the file and attach it, or use <strong>Copy</strong> and
+        paste. The <a href="ask-ai-about-apple-health/">AI guide</a> has the steps.</p></details>
+
+    <details class="faq reveal"><summary>Does HET send my health data to an AI?</summary>
+      <p>Not by itself. HET has no AI in it and no server. It makes the file, and you send it to
+        the app you choose. An AI is not a doctor: ask one about anything that worries you.</p></details>
+
+    <details class="faq reveal"><summary>How often does the file in my folder update?</summary>
+      <p>Each time you open HET, and in the background when iOS allows it. iOS decides when that
+        is, and Health can't be read while the iPhone is locked.</p></details>
+
     <details class="faq reveal"><summary>Why does my export only go back 30 days?</summary>
       <p>When HET first asked to read Health, iOS offered <strong>Past 30 Days</strong> or
         <strong>All Recorded Data</strong>, and Past 30 Days was chosen. Change it in
-        <strong>Settings &rsaquo; Health &rsaquo; Data Access &amp; Devices &rsaquo; HET</strong>,
+        <strong>Settings &rsaquo; Apps &rsaquo; Health &rsaquo; Data Access &amp; Devices &rsaquo; HET</strong>,
         then export again. The <a href="support/">support page</a> has the details.</p></details>
 
     <details class="faq reveal"><summary>What exactly is in the export?</summary>
@@ -489,8 +525,11 @@
       <span class="spacer"></span>
       <a href="privacy/">Privacy</a>
       <a href="support/">Support</a>
-      <a href="apple-health-to-garmin-strava/">Apple Health to Garmin or Strava</a>
+      <a href="ask-ai-about-apple-health/">Ask AI about Apple Health</a>
+      <a href="apple-health-to-json/">Apple Health to JSON</a>
       <a href="export-apple-health-to-csv/">Apple Health to CSV</a>
+      <a href="apple-health-to-garmin-strava/">Apple Health to Garmin or Strava</a>
+      <a href="back-up-apple-health/">Back up Apple Health</a>
       <a href="https://enalmar.uk/">More apps by en·al·mar</a>
       <a href="#zip">What's in the zip</a>
     </div>

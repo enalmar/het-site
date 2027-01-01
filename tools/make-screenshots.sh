@@ -18,7 +18,7 @@ set -eu
 cd "$(dirname "$0")/.."
 src=_captures
 out=screenshots
-names="het-home het-home-dark het-included het-exporting het-done het-share het-overlimit files-zip"
+names="het2-home het2-home-dark het2-export het2-ask het2-sync het2-done het2-share files-zip"
 
 [ -d "$src" ] || { echo "no $src/ folder: put the native PNG captures there first" >&2; exit 1; }
 mkdir -p "$out"

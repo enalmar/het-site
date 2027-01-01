@@ -288,7 +288,7 @@ p.intro{margin-top:18px;color:var(--text-2);max-width:58ch;font-size:clamp(16px,
 
 /* ───────────────────────────── Two uses ─────────────────────────── */
 .uses{display:grid;gap:16px;margin-top:40px;grid-template-columns:1fr}
-@media(min-width:900px){.uses{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.uses{grid-template-columns:1fr 1fr}.uses.three{grid-template-columns:repeat(3,1fr)}}
 .use{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:clamp(24px,3.4vw,36px);display:flex;flex-direction:column}
 .use .kicker{font-size:13px;font-weight:600;color:var(--signal);margin-bottom:10px}
@@ -429,3 +429,6 @@ footer .legal{margin-top:18px;max-width:80ch;font-size:13px}
 @media(prefers-reduced-motion:reduce){
   .story-on .band.reveal,.story-on .story-stage img{transition:none}
 }
+
+.prose pre{margin:20px 0;padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow-x:auto;font-size:14px;line-height:1.55}
+.prose pre code{background:none;padding:0;font-size:inherit}
