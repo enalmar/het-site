@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy policy · Health Export Tool</title>
-<meta name="description" content="Health Export Tool has no account, no server and no analytics. It reads Apple Health with your permission, never writes to it, and the zip it makes goes only where you share it.">
+<meta name="description" content="Health Export Tool has no account, no server and no analytics. It reads Apple Health with your permission, never writes to it, and its files go only where you choose.">
 <link rel="canonical" href="https://het.enalmar.uk/privacy/">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0E0E11">
@@ -30,10 +30,9 @@
   <div class="wrap narrow">
     <p class="eyebrow">Privacy policy</p>
     <h1 style="font-size:clamp(28px,4.4vw,40px);font-weight:700">Nothing leaves your iPhone until you share it.</h1>
-    <p class="lead">Health Export Tool has no account, no server and no analytics. It makes a
-      zip of your Health data on your phone, and that zip goes only where you choose to send
-      it.</p>
-    <p style="color:var(--text-3);font-size:14px;margin-top:22px">Last updated 11 November 2026.</p>
+    <p class="lead">Health Export Tool has no account, no server and no analytics. It makes
+      files of your Health data on your iPhone, and they go only where you choose.</p>
+    <p style="color:var(--text-3);font-size:14px;margin-top:22px">Last updated 1 January 2027.</p>
 
     <h2>What the app reads</h2>
     <p><strong>Your Apple Health data.</strong> With your permission, HET reads the kinds of
@@ -50,14 +49,26 @@
     <h2>What the app writes</h2>
     <p>Nothing to Apple Health. HET never asks for permission to write to Health, so it cannot
       add, change or delete anything there.</p>
-    <p>It writes one file: the zip of your export, in the app's own temporary storage on your
-      iPhone. HET deletes it the next time you export or open the app, and iOS may clear it
-      sooner.</p>
+    <p>It writes the files you ask for:</p>
+    <ul>
+      <li><strong>The zip of a full export</strong>, in the app's own temporary storage. HET deletes it
+        the next time you export or open the app, and iOS may clear it sooner.</li>
+      <li><strong>The file for a question to your AI</strong>, with your question, daily figures from
+        your last 1, 7 or 30 days and the note about you, if you wrote one. It is temporary too. If you
+        choose Copy, the same text goes on the clipboard and is removed after ten minutes.</li>
+      <li><strong>The file that stays up to date</strong>, only if you turn it on: HET Health.json, in the
+        folder you picked. HET replaces it when you open the app and when iOS wakes the app in the
+        background. When you turn this off, the last file stays there until you delete it.</li>
+    </ul>
+    <p>The two files for your AI leave out your name, birth date, device names and routes. Cycle,
+      sexual and mental health, medications and alcohol are left out unless you turn them on.</p>
 
     <h2>What leaves your device</h2>
-    <p>Only what you share. When an export finishes, HET hands the zip to the iOS share sheet,
-      and it goes wherever you send it: Files, AirDrop, email or another app. HET does not send
-      it anywhere itself.</p>
+    <p>Only what you send or place somewhere. HET hands the zip and the question file to the iOS share
+      sheet, and they go to the app you pick. If the folder you pick for the file that stays up to date
+      belongs to iCloud Drive or another storage service, that service syncs it. HET does not send
+      anything anywhere itself, and it is not connected to any AI service.</p>
+    <p>Once a file is with an AI app or a storage service, that company's own privacy policy applies.</p>
     <p>HET's only network traffic is with Apple's App Store, to show the price of the one-off
       unlock, to buy it and to restore it. Nothing about your health is part of that. There is
       no server to send anything to, no account to sign in to, and no analytics or
@@ -69,11 +80,11 @@
         have already counted against the free allowance, as identifiers and dates, so that exporting
         them again is not charged twice. It is kept in the Keychain so that deleting and
         reinstalling the app does not reset it. It holds no health values.</li>
-      <li>A note that HET has already shown Apple's picker for prescriptions and medications,
-        so it does not show it again on every launch.</li>
-      <li>The most recent export's zip, until it is deleted as described above.</li>
+      <li>Your choices: the folder and period for the file that stays up to date, whether sensitive
+        records are included, and the note about you.</li>
+      <li>The most recent zip and question file, until they are deleted as described above.</li>
     </ul>
-    <p>Everything except the Keychain entry is removed when you delete the app.</p>
+    <p>Everything except the Keychain entry is removed when you delete the app. A file in a folder you picked stays there.</p>
 
     <h2>Purchases</h2>
     <p>The one-off unlock, Unlimited exports, is sold by Apple through the App Store. Apple
